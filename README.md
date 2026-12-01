@@ -1,33 +1,26 @@
 # ernie55ernie.github.io
 Home page for [http://ernie55ernie.github.io](https://ernie55ernie.github.io)
 
-## Environment Installation
-```bash
-bundle init
-bundle add jekyll
-bundle add jekyll-seo-tag
-bundle install
-```
-Add "#" to the beginning of the line that starts with gem "jekyll" to comment out this line.
+## Local development
 
-Add the github-pages gem by editing the line starting with # gem "github-pages". Change this line to:
+This setup was tested with Ruby 2.6.10 and Bundler 1.17.2. If you need to
+install that Bundler version, run `gem install bundler -v 1.17.2`.
 
-```
-gem "github-pages", "~> GITHUB-PAGES-VERSION", group: :jekyll_plugins
+From the repository root, install the dependencies from the committed `Gemfile.lock` and start Jekyll.
+
+```sh
+bundle _1.17.2_ install
+bundle _1.17.2_ exec jekyll serve
 ```
 
-Replace GITHUB-PAGES-VERSION with the latest supported version of the github-pages gem. You can find this version here: ["Dependency versions."](https://pages.github.com/versions/)
+On Apple silicon with macOS's system Ruby, use
+`BUNDLE_FORCE_RUBY_PLATFORM=true bundle _1.17.2_ install` for the install step.
+Building the native extensions locally requires a compiler such as the one in
+the Xcode Command Line Tools.
 
-The correct version Jekyll will be installed as a dependency of the github-pages gem.
+Open [http://localhost:4000](http://localhost:4000) to preview the site.
 
-```
-gem "webrick"
-```
-
-## Run Local Server
-```bash
-bundle exec jekyll serve
-```
+For a one-off build, run `bundle _1.17.2_ exec jekyll build`. Jekyll writes the generated site to `_site/`.
 
 ### Reference
 
