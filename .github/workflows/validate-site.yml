@@ -13,6 +13,8 @@ jobs:
     runs-on: ubuntu-24.04
     env:
       BUNDLE_FROZEN: 'true'
+      # Bundler 1.17 can select a musl Sass gem on Ubuntu.
+      BUNDLE_FORCE_RUBY_PLATFORM: 'true'
     steps:
       - uses: actions/checkout@v6
       - uses: ruby/setup-ruby@v1
