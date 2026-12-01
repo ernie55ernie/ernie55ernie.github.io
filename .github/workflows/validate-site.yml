@@ -1,0 +1,31 @@
+name: Validate site
+
+on:
+  pull_request:
+  push:
+    branches: [master]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    env:
+      BUNDLE_FROZEN: 'true'
+    steps:
+      - uses: actions/checkout@v6
+      - uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: '2.6.10'
+          bundler: '1.17.2'
+      - name: Install locked gems
+        run: bundle _1.17.2_ install
+      - name: Build site
+        env:
+          JEKYLL_ENV: production
+        run: bundle _1.17.2_ exec jekyll build --strict_front_matter --destination _site
+      - name: Test the link checker
+        run: python3 -m unittest discover -s _tests
+      - name: Check generated links and assets
+        run: python3 check_repo.py _site --site-url https://ernie55ernie.github.io
