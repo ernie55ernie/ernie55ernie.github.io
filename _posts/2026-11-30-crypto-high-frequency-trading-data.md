@@ -160,7 +160,7 @@ qty >= 0
 price aligned to tick_size
 sequence monotonic           unless documented reset
 event_time nondecreasing     within venue/channel where promised
-snapshot sequence <= first applied delta sequence
+first advancing delta bridges the snapshot under venue sequence rules
 book checksum / seq linkage valid
 trade ID uniqueness rules satisfied
 ```
@@ -182,50 +182,68 @@ A research pipeline should be able to reproduce both the **best known history** 
 
 ### Order-book reconstruction pseudocode
 
+This example uses the Binance Spot diff-depth stream. Each event covers the inclusive update ID range `[U, u]`. The WebSocket reader timestamps and logs events as they arrive, then places them in one ordered queue. Start that reader before requesting a REST snapshot. ([Binance Spot depth synchronization](https://github.com/binance/binance-spot-api-docs/blob/master/web-socket-streams.md#how-to-manage-a-local-order-book-correctly))
+
 ```python
-book = { "bid": SortedMap(descending=True),
-         "ask": SortedMap(descending=False) }
+def apply_depth_event(book, last_id, event):
+    if event.u <= last_id:
+        return last_id
 
-snapshot = rest_snapshot(symbol)
-book.reset(snapshot.levels)
-last_seq = snapshot.sequence
+    next_id = last_id + 1
+    if event.U > next_id:
+        raise SequenceGap(next_id, event.U, event.u)
 
-subscribe_ws(symbol)
+    for side, levels in (("bid", event.b), ("ask", event.a)):
+        for price, quantity in levels:
+            price_tick = to_price_ticks(price)
+            quantity_lots = to_quantity_lots(quantity)
+            if quantity_lots == 0:
+                book[side].pop(price_tick, None)
+            else:
+                book[side][price_tick] = quantity_lots
 
-for msg in websocket:
-    recv_ns = clock_gettime_ns(CLOCK_TAI_OR_MONOTONIC_RAW)
+    return event.u
 
-    raw_log.append(msg, recv_ns)
 
-    if msg.type == "snapshot":
-        book.reset(msg.levels)
-        last_seq = msg.sequence
-        emit_valid_book(book, msg, recv_ns)
-        continue
+def run_book(symbol):
+    while True:
+        try:
+            with open_depth_queue(symbol) as updates:
+                _, first_event, _ = updates.peek()
+                snapshot = rest_depth_snapshot(symbol)
+                while snapshot.lastUpdateId < first_event.U:
+                    wait_before_retry()
+                    snapshot = rest_depth_snapshot(symbol)
 
-    if msg.prev_seq is not None and msg.prev_seq != last_seq:
-        mark_gap(last_seq, msg.sequence)
-        book.invalidate()
-        snapshot = obtain_fresh_snapshot()
-        synchronize(snapshot, buffered_ws_messages)
-        continue
+                book = book_from_snapshot(snapshot)
+                last_id = snapshot.lastUpdateId
+                replay_through = updates.last_enqueued_position()
+                published = False
 
-    for side, price, qty in msg.updates:
-        p = fixed_point(price)
-        q = fixed_point(qty)
+                while True:
+                    position, event, recv_ns = updates.take()
+                    previous_id = last_id
+                    last_id = apply_depth_event(book, last_id, event)
 
-        if q == 0:
-            book[side].delete(p)
-        else:
-            book[side][p] = q
-
-    last_seq = msg.sequence
-
-    if not book.is_crossed_or_documented_auction():
-        emit_book_delta(msg, recv_ns)
+                    if (
+                        not published
+                        and position >= replay_through
+                        and last_id > snapshot.lastUpdateId
+                    ):
+                        publish_valid_book(symbol, serialize(book), last_id)
+                        published = True
+                    elif published and last_id > previous_id:
+                        publish_book_delta(symbol, event, recv_ns)
+        except (SequenceGap, StreamDisconnected, BufferOverflow, SnapshotUnavailable) as error:
+            mark_book_invalid(symbol, error)
+            wait_before_retry()
 ```
 
-The exact snapshot/delta synchronization procedure must be venue-specific. Binance, OKX, Bybit and Kraken do not share identical replay semantics.
+`peek()` waits for the first queued `(position, event, recv_ns)` tuple and leaves it in the queue. `last_enqueued_position()` records the end of the backlog once the snapshot is loaded. The local queue position is independent of the exchange update IDs. The consumer uses the same queue through replay and live updates, including messages received during replay. Queue operations raise on disconnect or overflow, and a failed REST snapshot request raises `SnapshotUnavailable`.
+
+Once events with `u <= last_id` have been skipped, an advancing event must cover the next expected ID, `U <= last_id + 1 <= u`. For example, with a snapshot at **100**, a buffered event covering **95–100** is already reflected in the snapshot. If the first retained event covers **102–105**, update **101** is missing. Invalidate the reconstruction and start over before publishing a valid book. A retained event covering **101–103** would bridge that snapshot and advance the book to **103**.
+
+Use each venue's documented snapshot and sequence rules when adapting this example.
 
 ### Storage design
 
