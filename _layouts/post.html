@@ -11,5 +11,9 @@ layout: default
   <div class="post-content" width="100%" itemprop="articleBody">
     {{ content }}
   </div>
+  {% assign post_markup = content | downcase %}
+  {% if post_markup contains '<table' %}
+    <script src="{{ '/assets/js/table-scroll.js' | relative_url }}" defer></script>
+  {% endif %}
   {% include disqus.html %}
 </article>
