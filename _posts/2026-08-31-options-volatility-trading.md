@@ -476,15 +476,15 @@ yields the following results; these are calculations made in this report from th
 
 The assumed costs are 0.25, 0.35, and 0.50 vol point, respectively; the last column is only standardized research notional and does not represent the return of an actual option trade. The original price/volatility inputs come from Cboe/FRED and Fed/EIA daily series. [FRED: Nasdaq-100](https://fred.stlouisfed.org/series/NASDAQ100) [FRED: VXN](https://fred.stlouisfed.org/series/VXNCLS) [FRED: USD/EUR Spot](https://fred.stlouisfed.org/series/DEXUSEU) [FRED: EVZ](https://fred.stlouisfed.org/series/EVZCLS) [FRED: WTI Spot](https://fred.stlouisfed.org/series/DCOILWTICO) [FRED: OVX](https://fred.stlouisfed.org/series/OVXCLS)
 
-![Cross-Asset IV vs. Subsequent Realized Volatility, January 2016](/assets/images/vol_case_study_iv_vs_rv.png)
+![Cross-Asset IV vs. Subsequent Realized Volatility, January 2016](/assets/vol_case_study_iv_vs_rv.png)
 
-[Download the IV and realized-volatility chart](/assets/images/vol_case_study_iv_vs_rv.png)
+[Download the IV and realized-volatility chart](/assets/vol_case_study_iv_vs_rv.png)
 
 What matters most in the figure is not which of the three markets was “best,” but that VRP can be completely different across markets in the same calendar window: EUR/USD implied volatility was sufficient to cover subsequent realized volatility, while realized variation in the Nasdaq-100 and WTI clearly exceeded entry IV. This is the real value of cross-asset diversification for a volatility seller: not that all three markets steadily earn VRP, but that shock timing, skew, and macro drivers are not perfectly aligned.
 
-![Cross-Asset Short-Vol Proxy P&L, January 2016](/assets/images/vol_case_study_proxy_pnl.png)
+![Cross-Asset Short-Vol Proxy P&L, January 2016](/assets/vol_case_study_proxy_pnl.png)
 
-[Download the short-vol proxy P&L chart](/assets/images/vol_case_study_proxy_pnl.png)
+[Download the short-vol proxy P&L chart](/assets/vol_case_study_proxy_pnl.png)
 
 The same case also explains why “high IV = a good selling opportunity” is not true. WTI entry OVX was already close to 50, yet subsequent realized volatility still rose to approximately 83%; high IV sometimes simply means that the market correctly anticipates high realized risk, rather than cheaply offering premium to the seller. OVX itself is estimated from USO options as an approximately 30-day crude-oil volatility measure, so there is also basis risk when it is compared with WTI spot realized volatility. [FRED: OVX](https://fred.stlouisfed.org/series/OVXCLS) [FRED: WTI Spot](https://fred.stlouisfed.org/series/DCOILWTICO)
 
