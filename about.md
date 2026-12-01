@@ -52,4 +52,4 @@ permalink: /about/
   * Scientific Reports (1 manuscripts reviewed)
 
 # E-mail
-[ernie55ernie@zohomail.com](ernie55ernie@zohomail.com)
+[{{ site.email }}](mailto:{{ site.email }})
