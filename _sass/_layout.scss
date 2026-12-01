@@ -43,22 +43,33 @@
     }
 
     @include media-query($on-palm) {
-        position: absolute;
-        top: 9px;
-        right: $spacing-unit / 2;
-        background-color: $background-color;
-        border: 1px solid $grey-color-light;
-        border-radius: 5px;
-        text-align: right;
+        &.site-nav--collapsible {
+            position: absolute;
+            top: 9px;
+            right: $spacing-unit / 2;
+            background-color: $background-color;
+            border: 1px solid $grey-color-light;
+            border-radius: 5px;
+            text-align: right;
+        }
 
-        .menu-icon {
-            display: block;
+        .menu-icon:not([hidden]) {
+            display: flex;
             float: right;
-            width: 36px;
-            height: 26px;
-            line-height: 0;
-            padding-top: 10px;
-            text-align: center;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            padding: 0;
+            border: 0;
+            border-radius: 4px;
+            background: transparent;
+            cursor: pointer;
+
+            &:focus-visible {
+                outline: 2px solid $grey-color-dark;
+                outline-offset: -3px;
+            }
 
             > svg {
                 width: 18px;
@@ -72,12 +83,11 @@
 
         .trigger {
             clear: both;
-            display: none;
+            padding-bottom: 5px;
         }
 
-        &:hover .trigger {
-            display: block;
-            padding-bottom: 5px;
+        .menu-icon:not([hidden])[aria-expanded="false"] + .trigger {
+            display: none;
         }
 
         .page-link {
