@@ -9,7 +9,29 @@ CHECKER = Path(__file__).resolve().parents[1] / "check_repo.py"
 SITE_URL = "https://ernie55ernie.github.io"
 
 
-class GeneratedLinkTests(unittest.TestCase):
+def math_page(body, head=""):
+    """A page that runs KaTeX auto-render, as the site's layout does."""
+    return (
+        f"<html><head>\n{head}"
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/contrib/auto-render.min.js"'
+        ' onload="renderMathInElement(document.body);"></script>\n'
+        f"</head><body>\n{body}\n</body></html>\n"
+    )
+
+
+def katex(tex, display=False, error_color=False):
+    """Markup shaped like kramdown-math-katex output, which keeps the TeX in a MathML annotation."""
+    color = ' mathcolor="#cc0000"' if error_color else ""
+    span = (
+        '<span class="katex"><span class="katex-mathml"><math><semantics><mrow>'
+        f'<mstyle{color}><mi>x</mi></mstyle></mrow><annotation encoding="application/x-tex">{tex}</annotation>'
+        '</semantics></math></span><span class="katex-html" aria-hidden="true">'
+        '<span class="mord mathnormal">x</span></span></span>'
+    )
+    return f'<span class="katex-display">{span}</span>' if display else span
+
+
+class GeneratedSiteTestCase(unittest.TestCase):
     def setUp(self):
         directory = tempfile.TemporaryDirectory()
         self.addCleanup(directory.cleanup)
@@ -27,6 +49,8 @@ class GeneratedLinkTests(unittest.TestCase):
             text=True,
         )
 
+
+class GeneratedLinkTests(GeneratedSiteTestCase):
     def test_resolves_generated_site_references(self):
         self.write("about/index.html", '<h1 id="details">About</h1>')
         self.write("assets/plot one.png", "")
@@ -74,3 +98,71 @@ class GeneratedLinkTests(unittest.TestCase):
                     ),
                     output,
                 )
+
+
+class GeneratedMathTests(GeneratedSiteTestCase):
+    def test_accepts_math_that_renders(self):
+        self.write("posts/demo/index.html", math_page("\n".join([
+            "<p>Inline " + katex("x^2") + " and prices from $95k to $100k, $5–$10 or $18.7 billion.</p>",
+            katex("\\begin{bmatrix} a \\\\\n b \\end{bmatrix}", display=True),
+            r"<p>Auto-render typesets \( \lvert X - Y \rvert \leq 5 \) and $$\text{10\%}$$ in text.</p>",
+            r"<p>An escaped brace opens no group: \( f(x) = \left\{ x \right. \)</p>",
+            '<div class="math-display">\n$$\n\\boxed{E = mc^2}\n$$\n</div>',
+            r"<pre><code>echo $$ $HOME/$USER $x$ \(</code></pre>",
+            "<table><tbody><tr><td>" + katex(r"\lvert t \rvert") + "</td></tr></tbody></table>",
+            # Only paragraphs and list items are checked for a formula alone on its line.
+            "<table><tbody><tr><td>Total:<br>\n" + katex("x") + "</td></tr></tbody></table>",
+            "<ul><li>" + katex("E") + "</li></ul>",
+            # A display formula is never inline, even alone on its line.
+            "<ul><li>The rule is\n" + katex("x^2", display=True) + "\nfor every x.</li></ul>",
+            "<p>" + katex("E = mc^2") + " holds, where\n" + katex("m") + " is the mass.</p>",
+        ]), head="<title>Why $x$ matters</title>\n"))  # auto-render reads only the body
+        # Pages that don't run auto-render, such as notebook exports, typeset their own math.
+        self.write("assets/notebook.html", r"<html><body><p>MathJax typesets $x$ and \( here.</p></body></html>")
+
+        result = self.run_checker()
+
+        self.assertEqual(result.returncode, 0, result.stdout + result.stderr)
+
+    def test_reports_math_that_will_not_render(self):
+        cases = [  # (problem, markup, text on the line the problem is reported at)
+            ("single-dollar math", r"<p>Musk owns $42\%$ of the company.</p>", "$42"),
+            ("a stray $$", "<p>Revenue was $$18.7$ billion.</p>", "$$18.7"),
+            ("$$ paired across prose", "<p>It raised $$75$ billion at a valuation of $$1.75$ trillion.</p>", "$$75"),
+            (
+                "a formula split into table cells",
+                r"<table><tbody><tr><td>where \( </td><td>X - Y</td><td> \leq 5 \)</td></tr></tbody></table>",
+                "where",
+            ),
+            # Auto-render reads each text node on its own, so a comment splits the formula in two.
+            ("a formula split by an HTML comment", "<p>$$x<!-- note -->y$$</p>", "$$x<!--"),
+            (
+                "a KaTeX parse error",
+                '<p><span class="katex-error" title="ParseError: Undefined control sequence: \\foo" '
+                'style="color:#cc0000">\\foo</span></p>',
+                "katex-error",
+            ),
+            ("an unsupported command", "<p>" + katex(r"\mbox{-}", error_color=True) + "</p>", r"\mbox"),
+            ("a LaTeX comment", "<p>" + katex("2% + x") + "</p>", "2% + x"),
+            (
+                "a row ending in a single backslash",
+                katex("\\begin{cases} 1 \\\n 0 \\end{cases}", display=True),
+                r"\begin{cases}",
+            ),
+            (
+                "a $$ block without blank lines",
+                "<p>Before:<br />\n" + katex("E = mc^2") + "<br />\nAfter.</p>",
+                "E = mc^2",
+            ),
+        ]
+        page = math_page("\n".join(markup for _, markup, _ in cases))
+        self.write("posts/demo/index.html", page)
+
+        result = self.run_checker()
+
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, output)
+        for problem, _, anchor in cases:
+            line = page[: page.index(anchor)].count("\n") + 1
+            with self.subTest(problem=problem):
+                self.assertIn(f"posts/demo/index.html:{line}:", output)
