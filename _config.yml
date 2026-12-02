@@ -35,6 +35,8 @@ plugins:
   - jekyll-paginate
 
 paginate: 15
+# Page links end in a slash, as GitHub Pages serves them, so following one doesn't redirect.
+paginate_path: "/page:num/"
 
 # jekyll-seo-tag describes each post by its excerpt. No post contains this marker, so a post's
 # excerpt is all of it, and its description is its first 100 words. Jekyll's default separator,
