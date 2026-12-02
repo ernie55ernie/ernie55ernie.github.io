@@ -29,10 +29,22 @@ REFERENCES = {
     "video": ("src", "poster"),
 }
 
-# GitHub Pages ships math as text that KaTeX auto-render typesets in the browser. These are
-# auto-render's default delimiters, in the order it tries them, and the elements it skips.
-MATH_DELIMITERS = (("$$", "$$"), ("\\(", "\\)"), ("\\[", "\\]"))
-NO_MATH_ELEMENTS = {"script", "noscript", "style", "textarea", "pre", "code"}
+# kramdown typesets the $$ math it parses when the site is built. Math it leaves as text, such as
+# \[ … \] in a post or $$ in raw HTML, is typeset in the browser by KaTeX 0.17.0's auto-render,
+# which skips the elements below. These are its delimiters, in its order of preference; they
+# include AMS environments, which it typesets on their own.
+MATH_DELIMITERS = {
+    "$$": "$$",
+    "\\(": "\\)",
+    "\\begin{equation}": "\\end{equation}",
+    "\\begin{align}": "\\end{align}",
+    "\\begin{alignat}": "\\end{alignat}",
+    "\\begin{gather}": "\\end{gather}",
+    "\\begin{CD}": "\\end{CD}",
+    "\\[": "\\]",
+}
+MATH_OPENING = re.compile("|".join(re.escape(left) for left in MATH_DELIMITERS))
+NO_MATH_ELEMENTS = {"script", "noscript", "style", "textarea", "pre", "code", "option"}
 VOID_ELEMENTS = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 BLOCK_ELEMENTS = {
     "address", "article", "aside", "blockquote", "body", "caption", "dd", "details", "div", "dl", "dt",
@@ -93,25 +105,24 @@ def find_math_end(text, delimiter, index):
 
 
 def split_math(text):
-    """Split one text node as auto-render does, into (left delimiter or None for prose, offset, piece)."""
-    pieces = [(None, 0, text)]
-    for left, right in MATH_DELIMITERS:
-        split = []
-        for delimiter, offset, piece in pieces:
-            if delimiter is not None:
-                split.append((delimiter, offset, piece))
-                continue
-            start = 0
-            while True:
-                opening = piece.find(left, start)
-                closing = -1 if opening < 0 else find_math_end(piece, right, opening + len(left))
-                if closing < 0:
-                    break
-                split.append((None, offset + start, piece[start:opening]))
-                split.append((left, offset + opening, piece[opening + len(left):closing]))
-                start = closing + len(right)
-            split.append((None, offset + start, piece[start:]))
-        pieces = split
+    """Split one text node as auto-render does, into (left delimiter or None for prose, offset, piece).
+
+    A formula's piece is the text between its delimiters, and its offset is where its left delimiter
+    starts. Auto-render takes the earliest left delimiter, and stops at one that is never closed: the
+    rest of the node stays text.
+    """
+    pieces, start = [], 0
+    while opening := MATH_OPENING.search(text, start):
+        right = MATH_DELIMITERS[opening.group()]
+        closing = find_math_end(text, right, opening.end())
+        if closing < 0:
+            break
+        if opening.start() > start:
+            pieces.append((None, start, text[start:opening.start()]))
+        pieces.append((opening.group(), opening.start(), text[opening.end():closing]))
+        start = closing + len(right)
+    if start < len(text):
+        pieces.append((None, start, text[start:]))
     return pieces
 
 
@@ -264,8 +275,8 @@ class PageMath(HTMLParser):
     def check_tex(self, line, tex):
         for pattern, problem in (
             (TEX_COMMENT, "% starts a LaTeX comment and hides the rest of the line; write \\%"),
-            (TEX_LINE_END_BACKSLASH, "a line ends with a single \\, which production's KaTeX 0.10.2 "
-                                     "can't parse; end rows with \\\\"),
+            (TEX_LINE_END_BACKSLASH, "a line ends with a single \\, which KaTeX reads as a space, "
+                                     "so the row break is lost; end rows with \\\\"),
         ):
             match = pattern.search(tex)
             if match:

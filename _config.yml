@@ -14,6 +14,9 @@ baseurl: "" # the subpath of your site, e.g. /blog
 url: "https://ernie55ernie.github.io" # the base hostname & protocol for your site
 twitter_username: b01505025
 github_username:  ernie55ernie
+# Post URLs use dates in this time zone. The site has always been built in UTC, so a local
+# build in another time zone gives the same URLs.
+timezone: UTC
 
 # theme: jekyll-theme-hacker
 
@@ -21,6 +24,10 @@ github_username:  ernie55ernie
 markdown: kramdown
 kramdown:
     math_engine: katex
+# The stylesheets ship minified and without source maps, as they did from the GitHub Pages builder.
+sass:
+  style: compressed
+  sourcemap: never
 
 plugins:
   - jekyll-sitemap

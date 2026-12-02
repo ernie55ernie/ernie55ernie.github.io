@@ -1,4 +1,4 @@
-name: Validate site
+name: Validate and deploy site
 
 on:
   pull_request:
@@ -7,6 +7,13 @@ on:
 
 permissions:
   contents: read
+
+# Runs for pushes to master deploy, so they go one at a time, in push order. A newer push waits, and
+# replaces any run still waiting, so an older build is never deployed over a newer one. Pull request
+# runs don't deploy and don't wait for each other.
+concurrency:
+  group: ${{ github.event_name == 'push' && 'deploy-pages' || format('validate-{0}', github.run_id) }}
+  cancel-in-progress: false
 
 jobs:
   validate:
@@ -31,3 +38,27 @@ jobs:
         run: python3 -m unittest discover -s _tests
       - name: Check generated links, assets and math
         run: python3 check_repo.py _site --site-url https://ernie55ernie.github.io
+      - name: Upload the site for GitHub Pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+        uses: actions/upload-pages-artifact@v5
+        with:
+          path: _site
+          # Keep .well-known, which _config.yml includes on purpose.
+          include-hidden-files: true
+
+  # Publishes the build that passed every check above. The repository's Pages source
+  # (Settings > Pages) must be GitHub Actions.
+  deploy:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master'
+    needs: validate
+    runs-on: ubuntu-24.04
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v5
