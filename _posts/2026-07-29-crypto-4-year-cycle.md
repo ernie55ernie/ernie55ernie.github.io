@@ -87,6 +87,7 @@ Unlike traditional equities, cryptocurrencies run on public, transparent ledgers
 The cornerstone of modern on-chain cycle analysis is the concept of "Realized Capitalization." Unlike traditional Market Capitalization—which values all circulating coins at the current spot price—Realized Capitalization values every single Bitcoin at the exact price it traded at when it was last moved between wallets on the blockchain [Bitcoin Magazine Pro](https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/). This effectively establishes the aggregate cost basis of the entire market, stripping away the noise of coins that have been lost or held in deep cold storage for a decade [Bitcoin Magazine Pro](https://www.bitcoinmagazinepro.com/charts/relative-unrealized-profit--loss/).  
 Building on this, the Net Unrealized Profit/Loss (NUPL) metric quantifies the total aggregate paper profit or loss held by all network participants [Spark](https://www.spark.money/tools/bitcoin-market-cycle-indicator-comparison).  
 The mathematical formulation is:  
+
 $$
 \mathrm{NUPL} = \frac{\text{Market Capitalization} - \text{Realized Capitalization}}{\text{Market Capitalization}}
 $$
@@ -133,9 +134,11 @@ Calibrating the LPPLS model requires solving for multiple parameters via non-lin
 ### The Power Law Corridor and Activity-Warped Time
 
 More recently, analysts have proposed that Bitcoin's price evolution across multiple 4-year cycles adheres to a time-based power law [Research Square](https://assets-eu.researchsquare.com/files/rs-8845008/v1_covered_07a85352-e929-4915-be43-f520ae419a59.pdf). On a log-log scale, the relationship between price and time forms a highly consistent linear corridor, formalized by researchers as:  
+
 $$
 \log_{10}\!\left(\mathrm{Price}\right) = \beta \cdot \log_{10}(t) + c
 $$  
+
 where $$t$$ represents days since the genesis block, $$\beta$$ is the slope, and $$c$$ is the intercept [Research Square](https://assets-eu.researchsquare.com/files/rs-8845008/v1_covered_07a85352-e929-4915-be43-f520ae419a59.pdf).  
 While empirically compelling, producing an $$R^2$$ value of roughly 0.947 over a decade, recent academic literature aims to improve this model by substituting uniform calendar time with "activity-warped time" [Research Square](https://assets-eu.researchsquare.com/files/rs-8845008/v1_covered_07a85352-e929-4915-be43-f520ae419a59.pdf). This adjustment accounts for the reality that market time flows faster during periods of high activity [Research Square](https://assets-eu.researchsquare.com/files/rs-8845008/v1_covered_07a85352-e929-4915-be43-f520ae419a59.pdf). By constructing a temporal axis weighted by daily price volatility or on-chain transaction volume, researchers have demonstrated improved out-of-sample fit, proving that the fundamental growth trajectory is driven by network utilization rather than the mere passage of calendar days [Research Square](https://assets-eu.researchsquare.com/files/rs-8845008/v1_covered_07a85352-e929-4915-be43-f520ae419a59.pdf).
 
