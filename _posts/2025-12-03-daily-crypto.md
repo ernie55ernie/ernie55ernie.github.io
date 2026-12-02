@@ -1,6 +1,6 @@
 ---
 layout: post
-title: "Daily Crypto Market Brief - Deleveraging, Tether Downgrade and DeFi Hacks Rock Crypto"
+title: "Daily Crypto Market Brief - Yearn yETH Exploit, ETF Inflows Resume and Vanguard Opens to Crypto ETFs"
 date: 2025-12-03
 category: crypto
 ---
