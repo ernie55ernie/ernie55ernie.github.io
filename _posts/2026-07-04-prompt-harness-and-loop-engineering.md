@@ -30,7 +30,7 @@ where $$C_t$$ is the context at step $$t$$, $$a_t$$ is the model-selected action
 The core engineering problem is therefore:
 
 $$
-\max_{C_t \subseteq \mathcal{I}_t} ; \mathbb{E}[\text{task success} \mid C_t]
+\max_{C_t \subseteq \mathcal{I}_t} \; \mathbb{E}[\text{task success} \mid C_t]
 \quad \text{s.t.} \quad |C_t| \le B
 $$
 
@@ -253,11 +253,11 @@ Mathematically:
 
 $$
 \begin{aligned}
-C_t &= \text{assemble}(S, H_t, M_t, T_t, R_t) \
-a_t &= \text{LLM}*\theta(C_t) \
-o_t &= \text{execute}(a_t) \
-v_t &= \text{verify}(a_t, o_t, \text{goal}) \
-H*{t+1}, M_{t+1} &= \text{update}(H_t, M_t, a_t, o_t, v_t)
+C_t &= \text{assemble}(S, H_t, M_t, T_t, R_t) \\
+a_t &= \text{LLM}_\theta(C_t) \\
+o_t &= \text{execute}(a_t) \\
+v_t &= \text{verify}(a_t, o_t, \text{goal}) \\
+H_{t+1}, M_{t+1} &= \text{update}(H_t, M_t, a_t, o_t, v_t)
 \end{aligned}
 $$
 
@@ -484,7 +484,7 @@ $$
 \text{score} =
 \alpha \cdot \text{task success}
 
-* \beta \cdot \text{quality}
++ \beta \cdot \text{quality}
 
 - \gamma \cdot \text{cost}
 - \delta \cdot \text{latency}

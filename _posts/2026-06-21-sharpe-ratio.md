@@ -257,7 +257,7 @@ $$
 So the average monthly excess return is:
 
 $$
-0.925%
+0.925\%
 $$
 
 Next calculate the sample standard deviation:
@@ -303,7 +303,7 @@ Assume:
 * Portfolio weights are:
 
 $$
-w=(0.5,;0.3,;0.2)^\top
+w=(0.5,\;0.3,\;0.2)^\top
 $$
 
 * Monthly risk-free rate is 0.15%.
@@ -327,7 +327,7 @@ $$
 For month 1:
 
 $$
-r_{p,1}=0.5(0.020)+0.3(0.012)+0.2(0.030)=0.0196=1.96%
+r_{p,1}=0.5(0.020)+0.3(0.012)+0.2(0.030)=0.0196=1.96\%
 $$
 
 The sample covariance matrix of the three assets is:
@@ -335,8 +335,8 @@ The sample covariance matrix of the three assets is:
 $$
 \Sigma=
 \begin{bmatrix}
-0.0001603 & 0.0000242 & 0.0000140\
-0.0000242 & 0.0000428 & 0.0000246\
+0.0001603 & 0.0000242 & 0.0000140\\
+0.0000242 & 0.0000428 & 0.0000246\\
 0.0000140 & 0.0000246 & 0.0002820
 \end{bmatrix}
 $$
