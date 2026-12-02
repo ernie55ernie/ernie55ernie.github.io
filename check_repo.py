@@ -213,12 +213,17 @@ class PageMath(HTMLParser):
             self.flow.append((formula["line"], tex))
 
     def end_block(self):
-        # kramdown renders a $$ block without blank lines around it as inline math on a line of its own.
+        # kramdown renders a $$ block without blank lines around it as inline math on a line of its own,
+        # so a formula alone on its line is reported. An inline formula that happens to fill a line of a
+        # paragraph written over several lines is reported too; reporting only formulas next to a <br>
+        # would spare it, but would miss a $$ block typed with neither blank lines nor hard breaks.
         flow, self.flow = self.flow, []
         block = next((tag for tag, _ in reversed(self.open) if tag in BLOCK_ELEMENTS), None)
         formulas = [item for item in flow if isinstance(item, tuple)]
         if block not in {"p", "li"} or not formulas:
             return
+        # Lay the block out as text, with "\n" for each <br> and "\0" for each inline formula; a "\0"
+        # in the text itself is dropped so it can't pass for a formula.
         layout = "".join(
             "\n" if item == "br" else "\0" if isinstance(item, tuple) else item.replace("\0", "")
             for item in flow
@@ -230,7 +235,8 @@ class PageMath(HTMLParser):
             if text_line.strip() == "\0":
                 line, tex = formulas[index]
                 self.issues.append((line, f"{excerpt(tex)} sits on its own line but renders inline; "
-                                          "put a blank line before and after its $$ block"))
+                                          "put a blank line before and after its $$ block, "
+                                          "or keep text on its line if it's meant to be inline"))
             index += text_line.count("\0")
 
     def check_text(self, line, text):
@@ -324,7 +330,8 @@ def check_site(root, origin):
             page.feed(html)
             page.close()
             pages[path] = page
-            # Standalone pages, such as notebook exports, typeset their own math and skip this.
+            # Pages that don't load auto-render, such as notebook exports, typeset their own math,
+            # so only the KaTeX output built into them is checked, not their text.
             page_math = PageMath(auto_render="renderMathInElement" in html)
             page_math.feed(html)
             page_math.close()

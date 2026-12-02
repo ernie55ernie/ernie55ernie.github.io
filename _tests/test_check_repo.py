@@ -9,10 +9,10 @@ CHECKER = Path(__file__).resolve().parents[1] / "check_repo.py"
 SITE_URL = "https://ernie55ernie.github.io"
 
 
-def math_page(body):
+def math_page(body, head=""):
     """A page that runs KaTeX auto-render, as the site's layout does."""
     return (
-        "<html><head>\n"
+        f"<html><head>\n{head}"
         '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/contrib/auto-render.min.js"'
         ' onload="renderMathInElement(document.body);"></script>\n'
         f"</head><body>\n{body}\n</body></html>\n"
@@ -106,12 +106,17 @@ class GeneratedMathTests(GeneratedSiteTestCase):
             "<p>Inline " + katex("x^2") + " and prices from $95k to $100k, $5–$10 or $18.7 billion.</p>",
             katex("\\begin{bmatrix} a \\\\\n b \\end{bmatrix}", display=True),
             r"<p>Auto-render typesets \( \lvert X - Y \rvert \leq 5 \) and $$\text{10\%}$$ in text.</p>",
+            r"<p>An escaped brace opens no group: \( f(x) = \left\{ x \right. \)</p>",
             '<div class="math-display">\n$$\n\\boxed{E = mc^2}\n$$\n</div>',
             r"<pre><code>echo $$ $HOME/$USER $x$ \(</code></pre>",
             "<table><tbody><tr><td>" + katex(r"\lvert t \rvert") + "</td></tr></tbody></table>",
+            # Only paragraphs and list items are checked for a formula alone on its line.
+            "<table><tbody><tr><td>Total:<br>\n" + katex("x") + "</td></tr></tbody></table>",
             "<ul><li>" + katex("E") + "</li></ul>",
+            # A display formula is never inline, even alone on its line.
+            "<ul><li>The rule is\n" + katex("x^2", display=True) + "\nfor every x.</li></ul>",
             "<p>" + katex("E = mc^2") + " holds, where\n" + katex("m") + " is the mass.</p>",
-        ])))
+        ]), head="<title>Why $x$ matters</title>\n"))  # auto-render reads only the body
         # Pages that don't run auto-render, such as notebook exports, typeset their own math.
         self.write("assets/notebook.html", r"<html><body><p>MathJax typesets $x$ and \( here.</p></body></html>")
 
@@ -129,6 +134,8 @@ class GeneratedMathTests(GeneratedSiteTestCase):
                 r"<table><tbody><tr><td>where \( </td><td>X - Y</td><td> \leq 5 \)</td></tr></tbody></table>",
                 "where",
             ),
+            # Auto-render reads each text node on its own, so a comment splits the formula in two.
+            ("a formula split by an HTML comment", "<p>$$x<!-- note -->y$$</p>", "$$x<!--"),
             (
                 "a KaTeX parse error",
                 '<p><span class="katex-error" title="ParseError: Undefined control sequence: \\foo" '
