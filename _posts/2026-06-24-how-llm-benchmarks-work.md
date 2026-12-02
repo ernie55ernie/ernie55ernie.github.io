@@ -107,7 +107,7 @@ $$
 where $$p_n$$ is clipped n-gram precision, $$r$$ is reference length, and $$c$$ is output length. BLEU has a historically important role in machine translation, but for open-ended generation, summarization, and code, it often overemphasizes surface form. ROUGE is more recall-oriented, for example:
 
 $$
-\mathrm{ROUGE}\mbox{-}N=\frac{\sum_{\text{ref }g}\mathrm{Count}*{\text{match}}(g)}{\sum*{\text{ref }g}\mathrm{Count}(g)}.
+\mathrm{ROUGE}\text{-}N=\frac{\sum_{\text{ref }g}\mathrm{Count}_{\text{match}}(g)}{\sum_{\text{ref }g}\mathrm{Count}(g)}.
 $$
 
 ROUGE-N measures n-gram coverage, while ROUGE-L measures longest common subsequence. It is usually more natural than BLEU for summarization, but it still cannot reliably capture factual consistency or semantic equivalence. ([Papineni et al., 2002](https://aclanthology.org/P02-1040/); [Lin, 2004](https://aclanthology.org/W04-1013/))

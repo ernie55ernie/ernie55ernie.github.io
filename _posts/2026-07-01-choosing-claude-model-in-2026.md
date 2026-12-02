@@ -13,7 +13,7 @@ category: AI
 * **Use Claude Haiku 4.5 for speed, scale, and simple tasks.** Haiku 4.5 is the fastest and cheapest current Claude model in the main Opus/Sonnet/Haiku ladder, useful for routing, extraction, lightweight classification, sub-agent work, and high-volume workloads.
 * **Use Claude Fable 5 only when you need the highest available capability.** Fable 5 is Anthropic's most capable widely released model, priced above Opus, and aimed at the most demanding reasoning and long-horizon agentic work; see Anthropic's [Fable 5 / Mythos 5 launch notes](https://platform.claude.com/docs/en/about-claude/models/introducing-claude-fable-5-and-claude-mythos-5).
 * **Do not treat “thinking” as one universal switch.** Current Claude models are moving from manual `budget_tokens` toward **adaptive thinking** plus an `effort` control. On newer Opus/Sonnet/Fable models, the practical knob is usually `output_config.effort`, not a manually chosen chain-of-thought budget; see Anthropic's [extended thinking guide](https://platform.claude.com/docs/en/build-with-claude/extended-thinking).
-* **Optimize cost with caching and batching before downgrading intelligence.** Prompt cache hits are much cheaper than fresh input tokens, and the [Batch API](https://platform.claude.com/docs/en/about-claude/pricing) gives a $$50%$$ discount on both input and output tokens for asynchronous work.
+* **Optimize cost with caching and batching before downgrading intelligence.** Prompt cache hits are much cheaper than fresh input tokens, and the [Batch API](https://platform.claude.com/docs/en/about-claude/pricing) gives a $$50\%$$ discount on both input and output tokens for asynchronous work.
 
 ## The 2026 Claude lineup
 
@@ -223,7 +223,7 @@ Prompt caching is often more important than model downgrading. Anthropic's prici
 * cache hits and refreshes,
 * output tokens.
 
-For current models, cache hits are roughly $$10%$$ of the base input price. If a repeated prompt prefix is large, caching can dominate savings.
+For current models, cache hits are roughly $$10\%$$ of the base input price. If a repeated prompt prefix is large, caching can dominate savings.
 
 A simplified cache-hit model:
 
@@ -244,7 +244,7 @@ Use prompt caching for:
 
 ### Batch API
 
-The Batch API gives a $$50%$$ discount on both input and output tokens for asynchronous workloads.
+The Batch API gives a $$50\%$$ discount on both input and output tokens for asynchronous workloads.
 
 $$
 C_{\text{batch}}

@@ -69,4 +69,4 @@ Thus, the expected number of steps until all balls are the same color is:
 
 ### Reference
 
-* [1] [Compute the expectation of steps making $n$ different balls the same](https://math.stackexchange.com/questions/1214293/compute-the-expectation-of-steps-making-n-different-balls-the-same)
+* [1] [Compute the expectation of steps making $$n$$ different balls the same](https://math.stackexchange.com/questions/1214293/compute-the-expectation-of-steps-making-n-different-balls-the-same)
