@@ -13,8 +13,8 @@ def math_page(body, head=""):
     """A page that runs KaTeX auto-render, as the site's layout does."""
     return (
         f"<html><head>\n{head}"
-        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.10.2/dist/contrib/auto-render.min.js"'
-        ' onload="renderMathInElement(document.body);"></script>\n'
+        '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/contrib/auto-render.min.js"'
+        " onload=\"renderMathInElement(document.body, {ignoredClasses: ['katex']});\"></script>\n"
         f"</head><body>\n{body}\n</body></html>\n"
     )
 
@@ -107,6 +107,8 @@ class GeneratedMathTests(GeneratedSiteTestCase):
             katex("\\begin{bmatrix} a \\\\\n b \\end{bmatrix}", display=True),
             r"<p>Auto-render typesets \( \lvert X - Y \rvert \leq 5 \) and $$\text{10\%}$$ in text.</p>",
             r"<p>An escaped brace opens no group: \( f(x) = \left\{ x \right. \)</p>",
+            r"<p>Auto-render typesets an AMS environment too: \begin{align} a &= b \\ c &= d \end{align}</p>",
+            "<select><option>$$ in an option is never math</option></select>",
             '<div class="math-display">\n$$\n\\boxed{E = mc^2}\n$$\n</div>',
             r"<pre><code>echo $$ $HOME/$USER $x$ \(</code></pre>",
             "<table><tbody><tr><td>" + katex(r"\lvert t \rvert") + "</td></tr></tbody></table>",
@@ -144,6 +146,10 @@ class GeneratedMathTests(GeneratedSiteTestCase):
             ),
             ("an unsupported command", "<p>" + katex(r"\mbox{-}", error_color=True) + "</p>", r"\mbox"),
             ("a LaTeX comment", "<p>" + katex("2% + x") + "</p>", "2% + x"),
+            ("a LaTeX comment in an AMS environment", r"<p>\begin{gather} y = 10% \end{gather}</p>", "y = 10%"),
+            # Auto-render takes the earliest left delimiter and stops at one that is never closed,
+            # so the formula on the next line of the same text stays text.
+            ("math after an unclosed delimiter", "<p>Here \\[ opens, so\n$$z$$ stays text.</p>", "$$z$$"),
             (
                 "a row ending in a single backslash",
                 katex("\\begin{cases} 1 \\\n 0 \\end{cases}", display=True),
