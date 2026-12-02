@@ -13352,7 +13352,7 @@ div#notebook {
         <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">_get_obs</span><span class="p">()</span>
 </pre></div>
 <h1 id="Monte-Carlo-Policy-Evaluation">Monte Carlo Policy Evaluation<a class="anchor-link" href="#Monte-Carlo-Policy-Evaluation">&#182;</a></h1><p>We begin by considering Monte Carlo methods for learning the state-value function for a given polcy. Recall that the value of a state is the expected return -- expected cumulative future discounted reward -- starting from the state. An obvious way to estimate it from experience, then, is simply to average the returns observed after visits to that state. As more return are observed, the average should converge to the expected value. This idea underlies all Monte Carlo methods.</p>
-<p><img src="http://www.incompleteideas.net/book/ebook/pseudotmp3.png" alt="MC policy evaluation"></p>
+<p><a href="http://www.incompleteideas.net/book/ebook/pseudotmp3.png">Pseudocode: MC policy evaluation</a></p>
 
 </div>
 </div>
@@ -13527,7 +13527,7 @@ div#notebook {
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>As we can see there's only a small winning rate no matter what the number the dealer's showing is and what the player's sum is for this strategy.</p>
 <h1 id="On-Policy-Monte-Carlo-Control">On-Policy Monte Carlo Control<a class="anchor-link" href="#On-Policy-Monte-Carlo-Control">&#182;</a></h1><p>In on-policy control methods the policy is generally <em>soft</em>, meaning that $\pi(s, a)&gt;0$ for all $s\in S$ and all $s\in A(s)$. There are many possible variations on on-policy methods. One possibility is to gradually shift the policy toward a deterministic optimal policy. The on-policy method we present in this section use $\epsilon$-greedy policies, meaning that most of the time they choose an action that has maximum estimated action value, but with propability $\epsilon$ they instead select an action at random. That is, all nongreedy actions are gievn the minimal propability of selection, $\frac{\epsilon}{|A(s)|}$, and the remaining bulk of the probability, $1-\epsilon+\frac{\epsilon}{|A(s)|}$, is given to the greedy action.</p>
-<p><img src="http://www.incompleteideas.net/book/ebook/pseudotmp5.png" alt="On-Policy MC Control"></p>
+<p><a href="http://www.incompleteideas.net/book/ebook/pseudotmp5.png">Pseudocode: On-Policy MC Control</a></p>
 
 </div>
 </div>
@@ -13702,7 +13702,7 @@ div#notebook {
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>Comparing the rerults, there is a higher winner rate of $\epsilon$-greedy policy than the previous policy.</p>
 <h1 id="Off-Policy-Monte-Carlo-with-weighted-importance-sampling">Off-Policy Monte Carlo with weighted importance sampling<a class="anchor-link" href="#Off-Policy-Monte-Carlo-with-weighted-importance-sampling">&#182;</a></h1><p>Recall that the distinguishing feature of on-policy methods is that they estimate the value of a policy while using it for control. In off-policy method, these functinos are separated. The policy used to generate behavior, called the <em>bahavior</em> policy, may in fact by unrelated to the policy that is evaluated and improved, called the <em>estimation</em> policy. An advantage of this separation is that the estimation policy may be determinisitic (e.g. greedy), while the behavior policy can continue to sample all possible actions.</p>
-<p><img src="http://www.incompleteideas.net/book/ebook/pseudotmp6.png" alt="Off-Policy Monte Carlo with weighted importance sampleing"></p>
+<p><a href="http://www.incompleteideas.net/book/ebook/pseudotmp6.png">Pseudocode: Off-Policy Monte Carlo with weighted importance sampling</a></p>
 
 </div>
 </div>
