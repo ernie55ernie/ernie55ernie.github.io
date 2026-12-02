@@ -193,7 +193,7 @@ $$
 For a Regular User with a standard 0.100% Spot taker fee, the discounted fee rate is:
 
 $$
-f_{\mathrm{effective}} = 0.075%
+f_{\mathrm{effective}} = 0.075\%
 $$
 
 On a USD 100,000 trade, the discounted fee is:
@@ -244,19 +244,19 @@ $$
 For a strategy that is 80% maker and 20% taker at VIP 2, the weighted average rate is:
 
 $$
-\bar{f}_{\mathrm{VIP2}} = 0.084%
+\bar{f}_{\mathrm{VIP2}} = 0.084\%
 $$
 
 At VIP 3, the weighted average rate is:
 
 $$
-\bar{f}_{\mathrm{VIP3}} = 0.044%
+\bar{f}_{\mathrm{VIP3}} = 0.044\%
 $$
 
 The fee-rate difference is:
 
 $$
-\Delta f = 0.040%
+\Delta f = 0.040\%
 $$
 
 On USD 20 million of monthly volume, the approximate monthly savings are:
@@ -365,7 +365,7 @@ For the Holder program, Binance defines the relevant asset amount as the higher 
 The eligible amount can be represented as:
 
 $$
-A_{\mathrm{eligible}} = \max(\bar{A}*{30},A*{t-1})
+A_{\mathrm{eligible}} = \max(\bar{A}_{30},A_{t-1})
 $$
 
 where:
@@ -794,19 +794,19 @@ Assume a strategy has:
 For VIP 2, the weighted average rate is:
 
 $$
-\bar{f}_{2} = 0.086%
+\bar{f}_{2} = 0.086\%
 $$
 
 For VIP 3, the weighted average rate is:
 
 $$
-\bar{f}_{3} = 0.046%
+\bar{f}_{3} = 0.046\%
 $$
 
 The fee-rate improvement is:
 
 $$
-\Delta f = 0.040%
+\Delta f = 0.040\%
 $$
 
 The estimated monthly saving is:
