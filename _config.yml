@@ -45,3 +45,11 @@ excerpt_separator: "<!-- more -->"
 
 include: [".well-known"]
 
+# The pages in assets/ are visualizations and notebooks that belong to posts, so the sitemap
+# lists the posts instead.
+defaults:
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
+
