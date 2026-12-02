@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Staircase Problem: How Many Ways Can the Rabbit Hop?"
+description: "In how many ways can a rabbit climb a staircase of n steps, hopping 1 or 2 steps at a time? Building the Fibonacci-style recurrence and its base cases."
 date: 2025-05-18
 category: quantitative interview
 ---

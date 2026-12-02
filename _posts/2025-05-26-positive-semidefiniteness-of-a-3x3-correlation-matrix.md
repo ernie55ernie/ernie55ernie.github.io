@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Positive Semidefiniteness of a 3×3 Correlation Matrix"
+description: "For which values of ρ is a 3×3 matrix with off-diagonal entries 0.6, −0.3 and ρ a valid correlation matrix? Checking positive semidefiniteness with its minors."
 date: 2025-05-26
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Correlation and Joint Probability Bounds: At Least One Default"
+description: "A defaults with probability 0.5 and B with 0.3. Bounding the probability that at least one defaults, and the correlation between their default indicators."
 date: 2025-05-20
 category: quantitative interview
 ---

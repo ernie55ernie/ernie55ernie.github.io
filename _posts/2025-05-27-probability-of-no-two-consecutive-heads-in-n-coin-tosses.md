@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Probability of No Two Consecutive Heads in n Coin Tosses"
+description: "What is the probability that n tosses of a fair coin never show two heads in a row? Counting valid sequences with a Fibonacci recurrence."
 date: 2025-05-27
 category: quantitative interview
 ---

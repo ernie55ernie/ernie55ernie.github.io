@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Ants on a Square: Pigeonholes Under Glass"
+description: "Scatter 51 ants on a unit square: a glass disk of radius 1/7 can always cover at least 3 of them. A proof with the pigeonhole principle."
 date: 2025-05-15
 category: quantitative interview
 ---

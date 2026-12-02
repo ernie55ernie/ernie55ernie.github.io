@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Fisher–Yates Shuffle and Reservoir Sampling"
+description: "How to shuffle a list so every order is equally likely (the Fisher–Yates shuffle) and how to sample uniformly from a stream of unknown length (reservoir sampling)."
 date: 2025-05-22
 category: quantitative interview
 ---

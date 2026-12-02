@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Trailing Zeros in 100!: Factorial Fun"
+description: "How many zeros does 100! end with? Counting the factors of 5 in 100 factorial, a method that works for the trailing zeros of any factorial."
 date: 2025-05-13
 category: quantitative interview
 ---

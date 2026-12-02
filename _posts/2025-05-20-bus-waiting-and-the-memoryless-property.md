@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Bus-Waiting and the Memoryless Property"
+description: "Buses arrive as a Poisson process, on average every 10 minutes. Arriving at a random time, how long do you wait, and how long ago did the last bus leave?"
 date: 2025-05-20
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "N Points on a Circle: When Do They Fit in a Semicircle?"
+description: "What is the probability that N random points on a circle all lie within some semicircle? A step-by-step solution with examples and a visualization."
 date: 2025-05-18
 category: quantitative interview
 ---

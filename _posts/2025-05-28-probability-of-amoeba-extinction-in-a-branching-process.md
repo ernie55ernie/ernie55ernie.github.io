@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Probability of Amoeba Extinction in a Branching Process"
+description: "An amoeba dies, does nothing, or splits into two or three, each with probability 1/4. What is the chance the population dies out? A branching process solution."
 date: 2025-05-28
 category: quantitative interview
 ---

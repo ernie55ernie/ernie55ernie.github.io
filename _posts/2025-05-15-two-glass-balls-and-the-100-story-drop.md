@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Two Glass Balls and the 100-Story Drop"
+description: "Two glass balls, 100 floors: how few drops always find the lowest floor where a ball breaks? Why linear and binary search fall short, and the optimal plan."
 date: 2025-05-15
 category: quantitative interview
 ---

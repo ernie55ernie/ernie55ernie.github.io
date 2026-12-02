@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Correlation of Min and Max of Two Uniform Variables"
+description: "For two independent Uniform(0,1) variables, deriving the probability that the minimum is at least y given the maximum is at most z, and the correlation of the two."
 date: 2025-05-21
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Order Statistics of Uniform(0,1): Max and Min"
+description: "Deriving the CDF, PDF and expected value of the maximum and the minimum of n independent Uniform(0,1) random variables."
 date: 2025-05-21
 category: quantitative interview
 ---

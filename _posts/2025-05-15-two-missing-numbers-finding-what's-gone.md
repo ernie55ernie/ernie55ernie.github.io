@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Two Missing Numbers: Finding What’s Gone"
+description: "Finding the two numbers missing from 98 distinct integers between 1 and 100: their sum and sum of squares give a quadratic equation to solve."
 date: 2025-05-15
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Chocolate Bar Puzzle: Breaking It Down"
+description: "How many breaks split a 6 × 8 chocolate bar into its 48 squares, and why doesn’t the order matter? Plus the interview follow-up where pieces can be stacked."
 date: 2025-05-18
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "C++ Implementations of the Fibonacci Function"
+description: "Three ways to compute the nth Fibonacci number in C++: recursive, iterative and tail-recursive, with their trade-offs in time and space."
 date: 2025-05-26
 category: quantitative interview
 ---

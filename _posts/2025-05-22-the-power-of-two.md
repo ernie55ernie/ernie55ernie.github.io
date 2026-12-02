@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "The power of two"
+description: "Power-of-two tricks for four puzzles: testing for a power of 2, multiplying by 7 without multiplication, any probability from a coin, and poisoned wine with 10 mice."
 date: 2025-05-22
 category: quantitative interview
 ---

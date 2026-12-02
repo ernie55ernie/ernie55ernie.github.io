@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Shortest Path for an Ant in a 10×10×10 Cube"
+description: "An ant walks along the walls from one corner of a 10×10×10 room to the opposite corner. Unfolding the cube shows the shortest path."
 date: 2025-05-27
 category: quantitative interview
 ---

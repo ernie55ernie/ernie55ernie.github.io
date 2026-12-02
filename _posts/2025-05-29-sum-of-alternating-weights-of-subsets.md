@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Sum of Alternating Weights of Subsets of {1, 2, ..., 2013}"
+description: "Each subset of the integers 1 to 2013 is weighted by the alternating sum of its sorted elements. Finding the total weight of all subsets with a pairing trick."
 date: 2025-05-29
 category: quantitative interview
 ---

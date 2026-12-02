@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Chess Tournament Puzzle: When Do the Top Two Meet?"
+description: "In a randomly seeded knockout tournament of 2^n players where the better player always wins, what is the chance that the top two players meet only in the final?"
 date: 2025-05-18
 category: quantitative interview
 ---

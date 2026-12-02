@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Probability that One Random Subset is Contained in Another"
+description: "Two subsets of an n-element set are chosen independently and uniformly at random. What is the probability that the first is a subset of the second?"
 date: 2025-05-28
 category: quantitative interview
 ---

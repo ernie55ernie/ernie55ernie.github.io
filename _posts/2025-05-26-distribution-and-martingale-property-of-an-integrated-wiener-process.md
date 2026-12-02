@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Distribution and Martingale Property of an Integrated Wiener Process"
+description: "Finding the distribution of the time integral of Brownian motion up to time t, and showing that this integrated Wiener process is not a martingale."
 date: 2025-05-26
 category: quantitative interview
 ---

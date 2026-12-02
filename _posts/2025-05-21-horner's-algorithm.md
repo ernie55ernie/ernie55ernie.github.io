@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Efficient Polynomial Evaluation with Horner’s Rule"
+description: "Evaluating a degree-n polynomial in O(n) operations with Horner’s rule, with a Python implementation and an interactive visualization."
 date: 2025-05-21
 category: quantitative interview
 ---

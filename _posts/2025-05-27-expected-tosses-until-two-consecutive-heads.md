@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Expected Tosses Until Two Consecutive Heads"
+description: "How many tosses does it take on average to get two heads in a row, with a fair coin and with one that lands heads a quarter of the time? A Markov-state solution."
 date: 2025-05-27
 category: quantitative interview
 ---

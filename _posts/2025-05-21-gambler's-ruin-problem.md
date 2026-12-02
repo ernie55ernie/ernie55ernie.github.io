@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Biased Gambler’s Ruin: Unequal Initial Fortunes"
+description: "M starts with $1 and N with $2, and M wins each $1 game with probability 2/3. What is the chance M wins everything? The biased gambler’s ruin formula."
 date: 2025-05-21
 category: quantitative interview
 ---

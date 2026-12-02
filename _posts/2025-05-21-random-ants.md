@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Random Ants on a Stick: Expected Time Until All Fall Off"
+description: "500 ants start at random points on a 1-foot string, walking left or right. When ants meet they turn around. How long, on average, until all fall off?"
 date: 2025-05-21
 category: quantitative interview
 ---

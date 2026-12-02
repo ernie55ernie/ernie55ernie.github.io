@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Why √2 Is Irrational: A Classic Proof"
+description: "A step-by-step proof by contradiction that the square root of 2 cannot be written as a ratio of two integers, with an interactive visualization."
 date: 2025-05-18
 category: quantitative interview
 ---

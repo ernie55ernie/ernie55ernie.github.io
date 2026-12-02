@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Gambler’s Ruin: Reaching the Goal Before Going Broke"
+description: "A gambler with i dollars wins or loses $1 per play. What is the probability of reaching N dollars before going broke, in a fair game and in a biased one?"
 date: 2025-05-19
 category: quantitative interview
 ---

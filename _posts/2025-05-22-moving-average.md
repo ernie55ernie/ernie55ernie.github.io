@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Sliding-Window Average in O(m) Time"
+description: "Computing every n-element sliding-window average of an array of length m in O(m) time with a running sum, instead of O(mn), with Python code."
 date: 2025-05-22
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Probability That a Cube Ends in 11"
+description: "What is the probability that the cube of a random integer from 1 to 10^12 ends in 11? Solving x³ ≡ 11 (mod 100) by working modulo 4 and modulo 25."
 date: 2025-05-19
 category: quantitative interview
 ---

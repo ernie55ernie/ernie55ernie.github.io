@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Simplex Volume: Probability the Sum of Uniforms is ≤ 1"
+description: "What is the probability that n independent Uniform(0,1) variables sum to at most 1? It equals the volume of an n-dimensional simplex, with a visualization."
 date: 2025-05-20
 category: quantitative interview
 ---

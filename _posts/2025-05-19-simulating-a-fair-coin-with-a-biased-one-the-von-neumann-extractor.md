@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Simulating a Fair Coin with a Biased One: The Von Neumann Extractor"
+description: "How to get fair coin flips from a coin of unknown bias: the von Neumann extractor, why it works, and how many flips it needs on average."
 date: 2025-05-19
 category: quantitative interview
 ---

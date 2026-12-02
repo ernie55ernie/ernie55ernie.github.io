@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Alice vs. Bob: Coin Toss Game"
+description: "Alice tosses n + 1 fair coins and Bob tosses n. What is the probability that Alice gets strictly more heads? A symmetry argument gives a surprisingly clean answer."
 date: 2025-05-27
 category: quantitative interview
 ---

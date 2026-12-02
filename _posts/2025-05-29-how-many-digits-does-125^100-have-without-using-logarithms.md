@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "How Many Digits Does 125^100 Have Without Using Logarithms?"
+description: "How many digits does 125^100 have? Counting them without known logarithms, by writing it as 1000^100 / 2^300 and bounding 1.024^30."
 date: 2025-05-29
 category: quantitative interview
 ---

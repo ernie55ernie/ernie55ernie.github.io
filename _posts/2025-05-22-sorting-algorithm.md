@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Five Classic Sorting Algorithms: Descriptions and Complexity"
+description: "Insertion, merge, quick, bubble and selection sort: how each one works, and its best, average and worst-case running time and space."
 date: 2025-05-22
 category: quantitative interview
 ---
