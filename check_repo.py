@@ -28,9 +28,9 @@ REFERENCES = {
     "use": ("href", "xlink:href"),
     "video": ("src", "poster"),
 }
-# Browsers fetch these references while loading a page, so on an https site an http:// one is
-# blocked, or retried over https://, which fails when the host has no valid certificate. Links
-# (<a>, <area>, and <link> relations other than these) are only fetched when followed.
+# Browsers fetch the references above while loading a page, so on an https site an http://
+# one is blocked, or upgraded to https://, which fails when the host has no valid certificate.
+# Links (<a>, <area>, and <link> relations other than those below) are only fetched when followed.
 NAVIGATION_TAGS = {"a", "area"}
 LOADING_LINK_RELATIONS = {"stylesheet", "icon", "apple-touch-icon", "manifest", "preload", "modulepreload"}
 
