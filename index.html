@@ -30,6 +30,8 @@ layout: default
       {% endif %}
 
       {% assign trail_size = 2 %}
+      {% assign penultimate_page = paginator.total_pages | minus: 1 %}
+      {% assign right_gap_threshold = penultimate_page | minus: trail_size %}
       {% for page_num in (1..paginator.total_pages) %}
         {% assign diff = paginator.page | minus: page_num %}
         {% if diff < 0 %}{% assign diff = diff | times: -1 %}{% endif %}
@@ -42,7 +44,7 @@ layout: default
           {% endif %}
         {% elsif page_num == 2 and paginator.page > 4 %}
           <span style="margin-right: 10px; color: #999;">...</span>
-        {% elsif page_num == paginator.total_pages | minus: 1 and paginator.page < paginator.total_pages | minus: 3 %}
+        {% elsif page_num == penultimate_page and paginator.page < right_gap_threshold %}
           <span style="margin-right: 10px; color: #999;">...</span>
         {% endif %}
       {% endfor %}
