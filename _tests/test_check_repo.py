@@ -62,7 +62,12 @@ class GeneratedLinkTests(GeneratedSiteTestCase):
             '<a href="https://ernie55ernie.github.io/about/#details">Details</a>\n'
             '<img src="../../assets/plot%20one.png?width=600">\n'
             '<a href="https://example.com/absent.html">External site</a>\n'
-            '<a href="mailto:author@example.com">Email</a>\n',
+            '<a href="mailto:author@example.com">Email</a>\n'
+            # Links are only fetched when followed, so http:// is fine in them.
+            '<a href="http://example.com/">Plain http site</a>\n'
+            '<link rel="alternate" type="application/rss+xml" href="http://example.com/feed.xml">\n'
+            '<script src="https://cdn.example.com/lib.js"></script>\n'
+            '<img src="//cdn.example.com/plot.png">\n',
         )
 
         result = self.run_checker()
@@ -98,6 +103,24 @@ class GeneratedLinkTests(GeneratedSiteTestCase):
                     ),
                     output,
                 )
+
+    def test_reports_resources_loaded_over_http(self):
+        loads = (
+            '<script src="http://cdn.example.com/lib.js"></script>',
+            '<img src="HTTP://cdn.example.com/plot.png">',
+            '<link rel="stylesheet" href="http://cdn.example.com/site.css">',
+            '<iframe src="http://example.com/demo"></iframe>',
+            '<video src="https://example.com/clip.mp4" poster="http://example.com/still.png"></video>',
+        )
+        self.write("posts/demo/index.html", "\n".join(loads) + "\n")
+
+        result = self.run_checker()
+
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, output)
+        for line, load in enumerate(loads, start=1):
+            with self.subTest(load=load):
+                self.assertIn(f"posts/demo/index.html:{line}:", output)
 
 
 class GeneratedMathTests(GeneratedSiteTestCase):

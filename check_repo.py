@@ -1,4 +1,4 @@
-"""Check internal references and math in the HTML of a root-mounted Jekyll site."""
+"""Check internal references, http:// loads and math in the HTML of a root-mounted Jekyll site."""
 
 import argparse
 from html.parser import HTMLParser
@@ -28,6 +28,11 @@ REFERENCES = {
     "use": ("href", "xlink:href"),
     "video": ("src", "poster"),
 }
+# Browsers fetch these references while loading a page, so on an https site an http:// one is
+# blocked, or retried over https://, which fails when the host has no valid certificate. Links
+# (<a>, <area>, and <link> relations other than these) are only fetched when followed.
+NAVIGATION_TAGS = {"a", "area"}
+LOADING_LINK_RELATIONS = {"stylesheet", "icon", "apple-touch-icon", "manifest", "preload", "modulepreload"}
 
 # kramdown typesets the $$ math it parses when the site is built. Math it leaves as text, such as
 # \[ … \] in a post or $$ in raw HTML, is typeset in the browser by KaTeX 0.17.0's auto-render,
@@ -64,6 +69,7 @@ class Page(HTMLParser):
     def __init__(self):
         super().__init__()
         self.references = []
+        self.http_loads = []  # (line, tag, attribute, URL) of what the page loads over http://
         self.anchors = set()
         self.base = None
 
@@ -80,6 +86,17 @@ class Page(HTMLParser):
             value = values.get(attribute)
             if value and value.strip():
                 self.references.append((line, attribute, value))
+                if value.strip().lower().startswith("http://") and loads_with_page(tag, values):
+                    self.http_loads.append((line, tag, attribute, value.strip()))
+
+
+def loads_with_page(tag, values):
+    """Whether the browser fetches the element's URL as part of the page, not when it's followed."""
+    if tag in NAVIGATION_TAGS:
+        return False
+    if tag == "link":
+        return bool(LOADING_LINK_RELATIONS & set((values.get("rel") or "").lower().split()))
+    return True
 
 
 def excerpt(text, limit=60):
@@ -355,7 +372,13 @@ def check_site(root, origin):
 
     checked = 0
     issues = []
+    http_loads = []
     for path, page in pages.items():
+        http_loads += [
+            f"{path}:{line}: {tag} {attribute}={reference!r} loads over http://, which this https site's pages "
+            "can't do; use an https:// address, or link to it instead"
+            for line, tag, attribute, reference in page.http_loads
+        ]
         base = document_url(origin, path)
         if page.base is not None:
             line, value = page.base
@@ -391,15 +414,17 @@ def check_site(root, origin):
                     link += f" resolves to {destination!r}"
                 issues.append(f"{path}:{line}: {link}: {error}")
 
-    for issue in issues + math_issues:
+    for issue in issues + http_loads + math_issues:
         print(issue, file=sys.stderr)
     print(f"Checked {checked} internal references across {len(pages)} HTML files.")
     print(f"Checked {formulas} formulas and the text around them.")
     if issues:
         print(f"Found {len(issues)} broken internal references.", file=sys.stderr)
+    if http_loads:
+        print(f"Found {len(http_loads)} resources loaded over http://.", file=sys.stderr)
     if math_issues:
         print(f"Found {len(math_issues)} math problems.", file=sys.stderr)
-    return 1 if issues or math_issues else 0
+    return 1 if issues or http_loads or math_issues else 0
 
 
 def main():
