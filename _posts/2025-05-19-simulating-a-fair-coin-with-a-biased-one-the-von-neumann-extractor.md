@@ -11,7 +11,7 @@ Suppose you have a coin that comes up heads with **unknown** probability \\( p \
 
 This is known as the **Von Neumann extractor**, a classic example of extracting unbiased randomness from biased sources.
 
-<iframe src="{{ site.baseurl }}/assets/fair_coin_from_a_biased_coin.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
+<iframe title="Fair Coin from a Biased Coin" src="{{ site.baseurl }}/assets/fair_coin_from_a_biased_coin.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
 
 ---
 

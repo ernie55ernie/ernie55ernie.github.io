@@ -23,7 +23,7 @@ They get **one chance** before being separated to agree on a strategy.
 
 ---
 
-<iframe src="{{ site.baseurl }}/assets/50_wise_men_glass_puzzle.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
+<iframe title="50 Wise Men &amp; the Glass" src="{{ site.baseurl }}/assets/50_wise_men_glass_puzzle.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
 
 ## Goal
 

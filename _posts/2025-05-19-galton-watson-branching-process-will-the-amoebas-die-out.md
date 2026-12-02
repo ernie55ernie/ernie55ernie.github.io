@@ -24,7 +24,7 @@ All offspring behave identically in subsequent steps.
 
 **What is the probability that the population eventually goes extinct?**
 
-<iframe src="{{ site.baseurl }}/assets/amoeba_extinction_probability.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
+<iframe title="Amoeba Extinction Probability" src="{{ site.baseurl }}/assets/amoeba_extinction_probability.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
 
 ---
 

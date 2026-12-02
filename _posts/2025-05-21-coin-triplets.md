@@ -53,7 +53,7 @@ In Penney's game:
 - **Player 2**, knowing Player 1's choice, selects a different sequence.
 - A fair coin is tossed repeatedly until one of the chosen sequences appears as a consecutive subsequence; the corresponding player wins.
 
-<iframe src="{{ site.baseurl }}/assets/coin_toss_patterns_penneys_game.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
+<iframe title="Coin Toss Patterns &amp; Penney&#x27;s Game" src="{{ site.baseurl }}/assets/coin_toss_patterns_penneys_game.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
 
 #### Optimal Strategy
 

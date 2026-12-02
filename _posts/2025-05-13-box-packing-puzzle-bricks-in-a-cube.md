@@ -9,7 +9,7 @@ category: quantitative interview
 
 This spatial puzzle blends volume computation with parity and tiling logic. Let's break it down.
 
-<iframe src="{{ site.baseurl }}/assets/box_packing_brain_teaser.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
+<iframe title="Box Packing Brain Teaser — 53 Bricks?" src="{{ site.baseurl }}/assets/box_packing_brain_teaser.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
 
 ### Step 1: Volume Check
 
