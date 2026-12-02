@@ -10,3 +10,9 @@ Thumbs.db
 .rvmrc
 
 .sass-cache/*
+
+# A local Bundler setup, Jekyll 4's cache, and Python's bytecode from running the checker's tests
+.bundle/
+vendor/
+.jekyll-cache/
+__pycache__/
