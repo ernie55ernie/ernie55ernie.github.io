@@ -22,6 +22,12 @@ Open [http://localhost:4000](http://localhost:4000) to preview the site.
 
 For a one-off build, run `bundle _1.17.2_ exec jekyll build`. Jekyll writes the generated site to `_site/`.
 
+## Deployment
+
+The `Validate and deploy site` workflow (`.github/workflows/validate-site.yml`) builds every push to
+`master`, checks its links, assets and math, and deploys that same build to GitHub Pages. For this, the
+repository's Pages source (Settings > Pages) must be GitHub Actions.
+
 ### Reference
 
 - [Creating a GitHub Pages site with Jekyll](https://docs.github.com/en/pages/setting-up-a-github-pages-site-with-jekyll/creating-a-github-pages-site-with-jekyll)
