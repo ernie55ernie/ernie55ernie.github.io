@@ -703,7 +703,7 @@ Only then can one distinguish "alpha-model improvement" from "cost assumptions w
 
 The greatest risk in pairs trading is not that "the spread temporarily moves the wrong way," but that **you mistake a structural break for a temporary divergence**. Therefore, stop-losses should not be limited to PnL stops. A more complete set of exit conditions should include rolling cointegration failure, major hedge-ratio drift, a sharp increase in half-life, a spread-variance regime shift, a fundamental event, borrow recall, and a sudden asymmetry in liquidity between the two legs. These risk controls map directly to the stationary long-run relationship on which Engle–Granger relies; once that relationship no longer exists, even an extreme z-score is not evidence of mean reversion. [Engle & Granger (1987)](https://doi.org/10.2307/1913236)
 
-Position sizing should be based on **net expected alpha after cost**, rather than $$|z|$$ alone:
+Position sizing should be based on **net expected alpha after cost**, rather than $$\lvert z \rvert$$ alone:
 
 $$
 w_t

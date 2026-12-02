@@ -36,7 +36,7 @@ They **meet** if their arrival times are within 5 minutes of each other:
 
 We represent all possible arrival pairs \\( (X, Y) \\) as points in the 60×60 square.
 
-The region where \\( |X - Y| \leq 5 \\) forms a band of width 10 along the diagonal.
+The region where \\( \lvert X - Y \rvert \leq 5 \\) forms a band of width 10 along the diagonal.
 
 ### Total Area:
 
@@ -46,7 +46,7 @@ The region where \\( |X - Y| \leq 5 \\) forms a band of width 10 along the diago
 
 ### Favorable Area (meeting zone):
 
-The area where they **do not** meet is where \\( |X - Y| > 5 \\). This region consists of two right triangles, each with a base and height of 55.
+The area where they **do not** meet is where \\( \lvert X - Y \rvert > 5 \\). This region consists of two right triangles, each with a base and height of 55.
 
 \\[
 \text{Area outside band} = 2 \times \frac{1}{2}(55)^2 = 3025
