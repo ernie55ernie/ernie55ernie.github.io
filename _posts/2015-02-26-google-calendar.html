@@ -7,33 +7,6 @@ category: software engineering
 <html>
 	<head>
 		<title>Google calendar</title>
-		<script>
-	      function appendResults(text) {
-	        var results = document.getElementById('results');
-	        for (var i = 0; i < text.items.length; i++) {
-		      var li = document.createElement('li');
-		      li.appendChild(document.createTextNode(text.items[i].summary));
-		      document.getElementById('results').appendChild(li);
-		    }
-	      }
-
-	      function makeRequest(){
-	      	var request = gapi.client.calendar.events.list({
-		      'calendarId': 'f6i3vqb0ogfabog28dg2d7s5g4@group.calendar.google.com',
-              'start': new Date("2016-02-24").toISOString(),
-              'end': new Date("2016-06-26").toISOString()
-		    });
-		  	request.execute(appendResults);
-	      }
-
-	      function init() {
-	        gapi.client.setApiKey('YOUR_API_KEY_HERE');
-	      	
-	        gapi.client.load('calendar', 'v3').then(makeRequest);
-	      }
-	    </script>
-	    <script src="https://apis.google.com/js/client.js?onload=init"></script>
-	    <script type="text/javascript" src="http://www.google.com/jsapi"></script>
 	</head>
 	<body>
 		<h3>Introducition</h3>
@@ -42,7 +15,6 @@ category: software engineering
 		</div>
 		<h3>Demonstration</h3>
 		<div id="todayclass"></div>
-		<div id="results"></div>
 		<iframe title="Google Calendar integration demonstration" src="https://www.google.com/calendar/embed?height=600&amp;wkst=1&amp;bgcolor=%23FFFFFF&amp;src=f6i3vqb0ogfabog28dg2d7s5g4%40group.calendar.google.com&amp;color=%2342104A&amp;ctz=Taiwan%2FTaipei" style=" border-width:0 " width="800" height="600" frameborder="0" scrolling="no"></iframe>
 		<h3>Setup</h3>
 		<ol>
@@ -59,7 +31,7 @@ category: software engineering
 		<h3>Code</h3>
 		<div>
 			This piece of code declares three functions, while appendResults would append the returning results of the querying events from 2016-02-24 to 2016-06-26, makeRequest would make a request to the Google calendar service, and init would set up the api key and load the calendar object.
-			The following two script would load the google javascript api and call the function init after loading.
+			The following script would load the google javascript api and call the function init after loading.
 		</div>
 		{% highlight javascript %}
 <script>
@@ -86,7 +58,6 @@ category: software engineering
   }
 </script>
 <script src="https://apis.google.com/js/client.js?onload=init"></script>
-<script type="text/javascript" src="http://www.google.com/jsapi"></script>
 		{% endhighlight %}
 		<h3>Conclusion</h3>
 		<div>
