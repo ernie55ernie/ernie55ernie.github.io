@@ -36,7 +36,12 @@ plugins:
 
 paginate: 15
 
-excerpt_separator: ""
+# jekyll-seo-tag describes each post by its excerpt. No post contains this marker, so a post's
+# excerpt is all of it, and its description is its first 100 words. Jekyll's default separator,
+# a blank line, can cut an excerpt inside a {% highlight %} block, which fails the build.
+# To choose a post's description, give it a description: line, or put the marker where its
+# excerpt should end.
+excerpt_separator: "<!-- more -->"
 
 include: [".well-known"]
 
