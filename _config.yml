@@ -44,6 +44,10 @@ paginate: 15
 excerpt_separator: "<!-- more -->"
 
 include: [".well-known"]
+# Repository files that aren't part of the site. Jekyll 4 adds its own defaults (Gemfile,
+# Gemfile.lock, vendor/bundle/ and others) to this list, but Jekyll 3 replaces them with it,
+# so they're named here too.
+exclude: [README.md, check_repo.py, fix_links2.py, fix_symbols.py, Gemfile, Gemfile.lock, vendor/]
 
 # The pages in assets/ are visualizations and notebooks that belong to posts, so the sitemap
 # lists the posts instead.
