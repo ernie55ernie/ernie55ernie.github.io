@@ -17,7 +17,7 @@ You then repeatedly grab **two free ends at random** and tie them together. You 
 
 **What is the expected number of loops** you’ll have when all 200 ends have been tied?
 
-<iframe src="{{ site.baseurl }}/assets/100_noodles_randomly_tied_together.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
+<iframe title="Expected Number of Loops from 100 Randomly Tied Noodles" src="{{ site.baseurl }}/assets/100_noodles_randomly_tied_together.html" width="100%" height="800px" style="border:none; border-radius: 12px; margin: 20px 0; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.1);"></iframe>
 
 ---
 
