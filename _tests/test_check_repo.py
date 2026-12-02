@@ -67,7 +67,8 @@ class GeneratedLinkTests(GeneratedSiteTestCase):
             '<a href="http://example.com/">Plain http site</a>\n'
             '<link rel="alternate" type="application/rss+xml" href="http://example.com/feed.xml">\n'
             '<script src="https://cdn.example.com/lib.js"></script>\n'
-            '<img src="//cdn.example.com/plot.png">\n',
+            '<img src="//cdn.example.com/plot.png">\n'
+            '<map name="m"><area href="http://example.com/" alt="Plain http area"></map>\n',
         )
 
         result = self.run_checker()
@@ -109,6 +110,7 @@ class GeneratedLinkTests(GeneratedSiteTestCase):
             '<script src="http://cdn.example.com/lib.js"></script>',
             '<img src="HTTP://cdn.example.com/plot.png">',
             '<link rel="stylesheet" href="http://cdn.example.com/site.css">',
+            '<link rel="Shortcut Icon" href="http://cdn.example.com/favicon.ico">',
             '<iframe src="http://example.com/demo"></iframe>',
             '<video src="https://example.com/clip.mp4" poster="http://example.com/still.png"></video>',
         )
@@ -120,7 +122,14 @@ class GeneratedLinkTests(GeneratedSiteTestCase):
         self.assertEqual(result.returncode, 1, output)
         for line, load in enumerate(loads, start=1):
             with self.subTest(load=load):
-                self.assertIn(f"posts/demo/index.html:{line}:", output)
+                self.assertTrue(
+                    any(
+                        diagnostic.startswith(f"posts/demo/index.html:{line}:")
+                        and "loads over http://" in diagnostic
+                        for diagnostic in output.splitlines()
+                    ),
+                    output,
+                )
 
 
 class GeneratedMathTests(GeneratedSiteTestCase):
