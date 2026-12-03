@@ -11776,7 +11776,7 @@ div#notebook {
 <div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="Weight-initialization">Weight initialization<a class="anchor-link" href="#Weight-initialization">&#182;</a></h1><p>This material is part of <a href="http://cs231n.stanford.edu/slides/2017/cs231n_2017_lecture6.pdf">cs231 Training a Neural Networks, Part 1</a></p>
-<h2 id="Q:-What-happens-when-W-=-0-init-is-used?">Q: What happens when W = 0 init is used?<a class="anchor-link" href="#Q:-What-happens-when-W-=-0-init-is-used?">&#182;</a></h2><p><img src="https://upload.wikimedia.org/wikipedia/commons/thumb/e/e4/Artificial_neural_network.svg/1000px-Artificial_neural_network.svg.png" alt="w=0" style="width:500px;"/></p>
+<h2 id="Q:-What-happens-when-W-=-0-init-is-used?">Q: What happens when W = 0 init is used?<a class="anchor-link" href="#Q:-What-happens-when-W-=-0-init-is-used?">&#182;</a></h2><p><img src="https://upload.wikimedia.org/wikipedia/commons/e/e4/Artificial_neural_network.svg" alt="w=0" style="width:500px;"/></p>
 <p>Ans: If all weights are initialized to 0. In this case, <strong>each hidden unit will get exactly zero activation</strong>. If every neuron in the network computes the same output, then they will also all compute the same gradients during backpropagation and undergo the exact same parameter updates. In other word, there is no source of asymmetry between neurons if their weights are initialized to be the same.</p>
 <h2 id="First-idea:-Small-random-numbers">First idea: Small random numbers<a class="anchor-link" href="#First-idea:-Small-random-numbers">&#182;</a></h2><p>(gaussian with zero mean and 1e-2 standard deviation)</p>
 <p>$W=0.01*np.random.randn(D, H)$</p>
