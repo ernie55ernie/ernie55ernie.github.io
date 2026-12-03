@@ -8,15 +8,15 @@ category: software engineering
 <div>
 	Let's imagine a scenario that your company wants to download all the history and all the future data on the <a href="http://e-service.cwb.gov.tw/HistoryDataQuery/">CWB Observation Data Inquire System</a>. If we choose a manual approach, what steps we would go through? Possibly, open the options of cities and the options of stations and choose monthly data. Starting from August, 2013 to August, 2016, you would have to click through all the cities, all the stations, and all the data available. There are 126 stations and 37 months. If you are to use Excel to crawl the web page, there would be few steps to extract the important part of the web page.
 	First, copy the url for each station and each month.
-	<img src="/assets/web-crawler-on-observation-data-using-python-page-url.png">
+	<img alt="The Central Weather Bureau's page of daily observations at station 466910 for August 2013: a table of pressure, temperature, dew point, humidity and wind" src="/assets/web-crawler-on-observation-data-using-python-page-url.png">
 	Second, select the data tab and click on the from web button.
-	<img src="/assets/web-crawler-on-observation-data-using-python-excel.png">
+	<img alt="Excel's Data tab, with From Web in the Get External Data group" src="/assets/web-crawler-on-observation-data-using-python-excel.png">
 	Third, paste the url into the address input.
-	<img src="/assets/web-crawler-on-observation-data-using-python-from-web.png">
+	<img alt="Excel's New Web Query dialog, with the observation page's address in the Address box" src="/assets/web-crawler-on-observation-data-using-python-from-web.png">
 	Observing the data read from the web. There are some useless rows.
-	<img src="/assets/web-crawler-on-observation-data-using-python-redundant.png">
+	<img alt="The page's tables imported into Excel, including rows that aren't part of the observations" src="/assets/web-crawler-on-observation-data-using-python-redundant.png">
 	Select the important part and paste to the your workspace.
-	<img src="/assets/web-crawler-on-observation-data-using-python-manual.png">
+	<img alt="The observation table pasted into the workspace" src="/assets/web-crawler-on-observation-data-using-python-manual.png">
 	It's quite a hard work if we want to manually operate these steps. There is another way to acomplish the work. That is to write a web crawler.
 </div>
 <h3>Web page parameter</h3>
@@ -30,9 +30,9 @@ category: software engineering
 	</ol>
 	Observing the parameters above, it is obviously that the station and the date is what really matters in the query. But how could we obtain a list of the available stations?<br>
 	Back to the web page for querying. We may see that the option for the stations is changed once the city option is altered. It's quite reasonable to infer that there must be a javascript code manipulating this form.
-	<img src="/assets/web-crawler-on-observation-data-using-python-code.png">
+	<img alt="The CWB Observation Data Inquire System page, with a map of stations in Taiwan, and the developer tools showing the form's station list" src="/assets/web-crawler-on-observation-data-using-python-code.png">
 	Look under the form. There is a script tag.
-	<img src="/assets/web-crawler-on-observation-data-using-python-json.png">
+	<img alt="The page source in the developer tools, with the script that defines stList, the list of stations, highlighted" src="/assets/web-crawler-on-observation-data-using-python-json.png">
 	Copy the content in the stList and store in a file called <a href="/assets/keyfile.json">keyfile.json</a>.
 {% highlight javascript %}
 var stList = {
@@ -97,9 +97,9 @@ for i in range(0, len(stations)):
 <h3>Conclusion</h3>
 <div>
 	To run the program, determine what year and what range of month you are interested in and change the value year and range. Type python (the file name) and the crawler would start iterate through the list of stations and the specified months.
-	<img src="/assets/web-crawler-on-observation-data-using-python-run.png">
+	<img alt="A command prompt running python cwb_crawler.py, which prints the address of each month's page for station C0A530 from January 2014 on" src="/assets/web-crawler-on-observation-data-using-python-run.png">
 	The result csv may have to be read by the data tab from text button because of the encoding problem.
-	<img src="/assets/web-crawler-on-observation-data-using-python-result.png">
+	<img alt="The crawler's CSV output in Excel: one row of observations per day at station C0A530 in Pinglin, New Taipei, from January 2014" src="/assets/web-crawler-on-observation-data-using-python-result.png">
 	Then the annoying copy-and-paste task would be automatically completed by a web crawler! In fact, there are more subtle problem I didn't discuss in this article, such as the encoding of the Chinese words and the invisible space &amp;nbsp;. The rest is leaved for your own discovery!
 </div>
 <h3>Reference</h3>

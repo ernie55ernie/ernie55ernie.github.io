@@ -20,9 +20,9 @@ java -jar WebGoat-6.0.1-war.exec.jar
 		<li>Choose the advance tab on the left and then the network tab on the top<p>
 		<img src="/assets/2016-05-13-webgoat-http-basics-network.png" alt="firefox advance preference"></li>
 		<li>Open OWASP ZAP and choose tools -> options to configure the address and port where OWASP ZAP would proxy.<p>
-		<img src="/assets/2016-05-13-webgoat-http-basics-options.png"></li>
+		<img alt="OWASP ZAP's Tools menu, with Options… highlighted" src="/assets/2016-05-13-webgoat-http-basics-options.png"></li>
 		<li>Choose the local proxy option and set the address and port to an appropriate settings that will not conflict with the other service, such as WebGoat on port 8080, in the computer.<p>
-		<img src="/assets/2016-05-13-webgoat-http-basics-local-proxy.png"></li>
+		<img alt="ZAP's Options window on the Local Proxy page, with the address set to localhost and the port to 8081" src="/assets/2016-05-13-webgoat-http-basics-local-proxy.png"></li>
 		<li>Configure the proxies to access the internet. Use the manual proxy configuration and set the HTTP proxy to the address and port the OWASP proxies on. (Be sure that the no proxy for localhost is removed if OWASP is working at address localhost).<p>
 		<img src="/assets/2016-05-13-webgoat-http-basics-setting.png" alt="firefox proxy setting" width="50%"></li>
 	</ol>
