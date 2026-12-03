@@ -17,19 +17,19 @@ category: software engineering
 
 <p>The whole photo seems too dark. Plotting the histogram, we can see that most of the pixels have levels of brightness below 75. Also, there are also many noises scattering all around the photo.</p>
 
-<p><img width=624 height=232 id="Picture 6"
+<p><img alt="Histogram of the moon photo's brightness: almost all pixels are darker than 50 out of 255" width=624 height=232 id="Picture 6"
 src="/assets/IP_1_files/image001.jpg"> </p>
 
 <h3>Methods:</h3>
 
-<p><img width=576 height=336 id="Diagram 3"
+<p><img alt="Method: a 2×2 Gaussian filter with sigma 0.5, then a power-law transformation with gamma 0.5" width=576 height=336 id="Diagram 3"
 src="/assets/IP_1_files/image002.png"></p>
 
 <p>First, I apply a Gaussian filter to reduce some noise. Since there is only a few bright spot in the photo, I choose to use power law transformation with a gamma value lower than 1 to enhance the contrast of darker region.</p>
 
 <h3>Result:</h3>
 
-<p><img width=624 height=313 id="Picture 2"
+<p><img alt="The moon photo, a building at night under a bright moon, shown before (left) and after (right) enhancement, which brings out the building and the sky" width=624 height=313 id="Picture 2"
 src="/assets/IP_1_files/image003.jpg"></p>
 
 <h1>2.</h1>
@@ -40,19 +40,19 @@ src="/assets/IP_1_files/image003.jpg"></p>
 
 <p>The bottom half of the photo seems too dark. Plotting the histogram, there are two groups of pixels: one has an average value 15 and the other has an average value 150. The details of the bottom half of the photo seem mixed together.</p>
 
-<p><img width=624 height=247 id="Picture 12"
+<p><img alt="Histogram of the sunset photo's brightness: one peak near 15 and another near 150" width=624 height=247 id="Picture 12"
 src="/assets/IP_1_files/image004.jpg"></p>
 
 <h3>Methods:</h3>
 
-<p><img width=576 height=336 id="Diagram 8"
+<p><img alt="Method: a power-law transformation with gamma 0.8, then the negative of a Laplacian filter with alpha 0.1" width=576 height=336 id="Diagram 8"
 src="/assets/IP_1_files/image005.png"></p>
 
 <p>First, I apply a power law transformation with a gamma value lower than 1 to enhance the contrast of the bottom half of the photo. And then, in order to sharpen the details of the grass or whatever it is, I choose to use a negative of Laplacian filter.</p>
 
 <h3>Result:</h3>
 
-<p><img width=624 height=313 id="Picture 11"
+<p><img alt="The sunset photo, the sun setting over a grassy field, shown before (left) and after (right) enhancement, which brightens and sharpens the dark grass" width=624 height=313 id="Picture 11"
 src="/assets/IP_1_files/image006.jpg"></p>
 
 <span style='font-size:11.0pt;line-height:107%;font-family:"Calibri",sans-serif'><br
@@ -69,19 +69,19 @@ cherry blossoms and those scenes in the foreground are quite dark. Plotting the
 histogram, we can see that there are a large group of pixels with the level of
 brightness below 50.</p>
 
-<p><img width=624 height=140 id="Picture 14"
+<p><img alt="Histogram of the mountain photo's brightness: a large group of pixels below 50 and a broad spread up to about 230" width=624 height=140 id="Picture 14"
 src="/assets/IP_1_files/image007.jpg"></p>
 
 <h3>Methods:</h3>
 
-<p><img width=576 height=336 id="Diagram 4"
+<p><img alt="Method: histogram equalization, then a 2×2 average filter" width=576 height=336 id="Diagram 4"
 src="/assets/IP_1_files/image008.png"></p>
 
 <p>First, I apply histogram equalization to enhance the contrast in the foreground. In order to blur some of the branches of the cherry blossoms, I choose to use an average filter with a size value 2*2 which is identical with a Gaussian filter with a size value 2*2 and with a sigma value 0.5. </p>
 
 <h3>Result:</h3>
 
-<p><img width=624 height=313 id="Picture 5"
+<p><img alt="The mountain photo, Mount Fuji above a lake at dawn, shown before (left) and after (right) enhancement, which brightens the dark trees and cars in the foreground" width=624 height=313 id="Picture 5"
 src="/assets/IP_1_files/image009.jpg"></p>
 
 <h1>4.</h1>
@@ -91,7 +91,7 @@ src="/assets/IP_1_files/image009.jpg"></p>
 
 <p>The heads surround the photo are too dark to recognize. Also, the details around the edges of those heads are a little sharp.</p>
 
-<p><img width=624 height=158 id="Picture 9"
+<p><img alt="Histogram of the sky tower photo's brightness: a tall peak of dark pixels near 10 and smaller peaks between 150 and 255" width=624 height=158 id="Picture 9"
 src="/assets/IP_1_files/image010.jpg"></p>
 
 <h3>Methods:</h3>
@@ -100,12 +100,12 @@ src="/assets/IP_1_files/image010.jpg"></p>
 contrast of those heads. Afterward, I choose to use an average filter to blur
 some sharping edges.</p>
 
-<p><img width=576 height=336 id="Diagram 10"
+<p><img alt="Method: a power-law transformation with gamma 0.5, then a 2×2 average filter" width=576 height=336 id="Diagram 10"
 src="/assets/IP_1_files/image011.png"></p>
 
 <h3>Result:</h3>
 
-<p><img width=624 height=313 id="Picture 7"
+<p><img alt="The sky tower photo, four people leaning over the camera beneath the Tokyo Skytree, shown before (left) and after (right) enhancement, which makes their shadowed faces visible" width=624 height=313 id="Picture 7"
 src="/assets/IP_1_files/image012.jpg"></p>
 
 <h1>Discussion and conclusion:</h1>

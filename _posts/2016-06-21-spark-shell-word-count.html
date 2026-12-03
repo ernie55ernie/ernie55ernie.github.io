@@ -51,31 +51,31 @@ Using Scala version 2.10.4 (OpenJDK 64-Bit Server VM, Java 1.7.0_91)
 scala> var file = sc.textFile("hdfs://host:port/wordcount/test.medium")
 file: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[1] at textFile at <console>:21
 {% endhighlight %}
-	<img height="25%" src="/assets/spark-shell-word-count-spark-textfile.png"><br>
+	<img alt="Diagram: textFile reads a text file into lines, such as Zoo Zoo Yes Yes Water Water" height="25%" src="/assets/spark-shell-word-count-spark-textfile.png"><br>
 	Second, transform the lines of String into a map of element splited by " ". If only a map function is used to split the RDD of Strings, a two layer map would be produced since the return of line of also seen as a delimiter. In this case, [[Zoo, Zoo, Yes], [Yes, Water, Water]].
 {% highlight scala %}
 scala> var flat_map = file.flatMap(line => line.split(" "))
 flat_map: org.apache.spark.rdd.RDD[String] = MapPartitionsRDD[2] at flatMap at <console>:23
 {% endhighlight %}
-	<img src="/assets/spark-shell-word-count-spark-flapmap.png"><br>
+	<img alt="Diagram: flatMap splits the line into the words Zoo, Zoo, Yes, Yes, Water and Water" src="/assets/spark-shell-word-count-spark-flapmap.png"><br>
 	Third, map each element in the set to a map the indicate the element in the map have one occurance.
 {% highlight scala %}
 scala> var map = flat_map.map(word => (word, 1))
 map: org.apache.spark.rdd.RDD[(String, Int)] = MapPartitionsRDD[3] at map at <console>:25
 {% endhighlight %}
-	<img src="/assets/spark-shell-word-count-spark-map.png"><br>
+	<img alt="Diagram: map pairs each word with a count of 1, such as (Zoo,1)" src="/assets/spark-shell-word-count-spark-map.png"><br>
 	Fourth, reduce all the map elements by key and add the number of occurance in the map.
 {% highlight scala %}
 scala> var count = map.reduceByKey(_ + _)
 count: org.apache.spark.rdd.RDD[(String, Int)] = ShuffledRDD[4] at reduceByKey at <console>:27
 {% endhighlight %}
-	<img src="/assets/spark-shell-word-count-spark-reducebykey.png"><br>
+	<img alt="Diagram: reduceByKey adds up each word's pairs into (Zoo, 2), (Yes, 2) and (Water, 2)" src="/assets/spark-shell-word-count-spark-reducebykey.png"><br>
 	Finally, save the count of words to a text file.
 {% highlight scala %}
 scala> count.saveAsTextFile("hdfs://host:port/user/user/word_count_output/")
 {% endhighlight %}
-	<img src="/assets/spark-shell-word-count-spark-saveastextfile.png"><br>
-	<img src="/assets/spark-shell-word-count-running.png"><br>
+	<img alt="Diagram: saveAsTextFile writes the counts (Zoo, 2), (Yes, 2) and (Water, 2) to the output" src="/assets/spark-shell-word-count-spark-saveastextfile.png"><br>
+	<img alt="The Spark shell running count.saveAsTextFile, with a progress bar for stage 0" src="/assets/spark-shell-word-count-running.png"><br>
 	To see the output, use the HDFS command to list the file in the directory named word_count_output.
 {% highlight scala %}
 user@host:~/scala-example/wordcount/src/main/scala$ hdfs dfs -ls word_count_output/
@@ -121,7 +121,7 @@ user@host:~/word_count_output$ cat part-00001
 </div>
 <h3>Conclusion</h3>
 	At last, a full flow diagarm is shown below briefly. It's similar with the flow in the Hadoop word count example. But Spark is a in-memory clustering computing, so it's doesn't write the intermediate result to the disk. Also it approaches the problem using a lazy strategy, that is nothing would be executed unless you call some transformation or action that will trigger the job creation and execution (such as saveAsFile).
-	<img src="/assets/spark-shell-word-count-spark-flow.png">
+	<img alt="Diagram of the whole word count: the text file is read, split into words, mapped to (word, 1) pairs, reduced to a count per word and saved" src="/assets/spark-shell-word-count-spark-flow.png">
 <h3>History</h3>
 <h3>Reference</h3>
 <ol>

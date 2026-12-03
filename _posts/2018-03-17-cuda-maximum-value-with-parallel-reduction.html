@@ -125,9 +125,9 @@ with open(result_name, 'wb') as f:
 	<p>The three parameter settings of the greatest speed up are highlighted in yellow. The processing time of them is actually only less than 1.5 milliseconds and the IO has occupy about 96% of the total time for GPU.</p>
 	<p>For those configuration having more threads and blocks, their speed ups have saturated to 1.6. I would investigate two specific configurations with one fixed and another varied.</p>
 	The first case fixes the number of blocks per grid at 4 and varies the number of threads per block. When the number of threads per block is only 32, GPU performs worse than CPU. As the number of threads per block grows, GPU speed up also increases linearly.
-	<p><img src="/assets/2018-03-17-cuda-maximum-value-with-parallel-reduction-bpg4.PNG"/></p>
+	<p><img alt="Area chart of GPU speedup with 4 blocks per grid: from about 0.4 at 32 threads per block to about 1.5 at 1,024" src="/assets/2018-03-17-cuda-maximum-value-with-parallel-reduction-bpg4.PNG"/></p>
 	The second case fixes the number of threads per bock at 32 and varies the number of blocks per grid. At the start, GPU takes more time than CPU. As the number of blocks per grid rises, GPU speed up also grows linearly.
-	<p><img src="/assets/2018-03-17-cuda-maximum-value-with-parallel-reduction-tpb32.PNG"/></p>
+	<p><img alt="Area chart of GPU speedup with 32 threads per block: from about 0.4 at 32 blocks per grid to about 1.5 at 1,024" src="/assets/2018-03-17-cuda-maximum-value-with-parallel-reduction-tpb32.PNG"/></p>
 	The complete results are shown in the following table.
 	<table style="width: 100%;" border="1" cellspacing="0" cellpadding="0">
 		<tbody>
