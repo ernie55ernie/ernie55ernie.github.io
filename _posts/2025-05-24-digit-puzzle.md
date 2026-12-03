@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Digit Puzzle: What’s Missing in 2^29?"
+description: "2^29 is a nine-digit number using every digit but one. Which digit is missing? Finding it without computing 2^29, using digit sums modulo 9."
 date: 2025-05-24
 category: quantitative interview
 ---

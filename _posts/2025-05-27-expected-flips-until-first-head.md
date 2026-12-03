@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Expected Flips Until First Head"
+description: "How many flips does it take on average to get the first head, with a fair coin and with a coin that lands heads with probability p? The geometric distribution."
 date: 2025-05-27
 category: quantitative interview
 ---

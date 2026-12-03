@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Maximum Contiguous Subarray: Kadane’s Algorithm"
+description: "Finding the contiguous subarray with the largest sum: from the naive approach to Kadane’s linear-time algorithm, with Python code and a worked example."
 date: 2025-05-22
 category: quantitative interview
 ---

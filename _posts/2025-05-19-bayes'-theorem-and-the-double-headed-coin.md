@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Bayes' Theorem and the Double-Headed Coin"
+description: "One of 1,000 coins in a bag is double-headed. You draw a coin and flip 10 heads in a row: how likely is it the double-headed one? Solved with Bayes’ theorem."
 date: 2025-05-19
 category: quantitative interview
 ---

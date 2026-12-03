@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Arbitrage Opportunity in Mispriced Put Options"
+description: "Puts at strikes 30, 20 and 0 priced at 6, 4 and 0 break the convexity of put prices in the strike. A zero-cost portfolio turns that into an arbitrage."
 date: 2025-05-26
 category: quantitative interview
 ---

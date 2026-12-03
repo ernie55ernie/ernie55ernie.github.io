@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Solving the Ornstein–Uhlenbeck SDE"
+description: "Solving the Ornstein–Uhlenbeck (Vasicek) stochastic differential equation with an integrating factor, and what the solution says about mean reversion."
 date: 2025-05-26
 category: quantitative interview
 ---

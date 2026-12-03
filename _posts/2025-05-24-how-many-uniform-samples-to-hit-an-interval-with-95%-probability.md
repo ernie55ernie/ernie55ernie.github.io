@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "How Many Uniform Samples to Hit an Interval with 95% Probability?"
+description: "How many Uniform(0,1) samples do you need for at least one to fall between 0.7 and 0.72 with 95% probability? A short solution via the complement."
 date: 2025-05-24
 category: quantitative interview
 ---

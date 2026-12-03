@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Three Classic Search Problems: Min/Max, Sparse Array, and Matrix Search"
+description: "Three classic search problems: min and max in 3n/2 comparisons, the first nonzero in an array of unknown length, and search in a row- and column-sorted matrix."
 date: 2025-05-22
 category: quantitative interview
 ---

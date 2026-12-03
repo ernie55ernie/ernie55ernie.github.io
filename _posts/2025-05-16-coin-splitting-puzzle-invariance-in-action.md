@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Coin-Splitting Puzzle: Invariance in Action"
+description: "Split a pile of 1,000 coins again and again, adding the product of the two parts each time. Why the final total never depends on how you split."
 date: 2025-05-16
 category: quantitative interview
 ---

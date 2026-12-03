@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Moments of the Standard Normal Distribution"
+description: "Computing the first four raw moments of a standard normal random variable, which come out as 0, 1, 0 and 3, with an interactive visualization."
 date: 2025-05-20
 category: quantitative interview
 ---

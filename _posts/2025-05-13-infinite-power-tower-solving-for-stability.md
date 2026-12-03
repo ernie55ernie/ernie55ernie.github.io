@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Infinite Power Tower: Solving for Stability"
+description: "What value of x makes the infinite power tower x^x^x^… equal 2? Solving the equation, then checking that the tower really converges there, with a visualization."
 date: 2025-05-13
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Visible Unit Cubes on the Surface of a 10×10×10 Cube"
+description: "A 10×10×10 cube is built from 1,000 unit cubes. How many of them can be seen from outside? Counting the hidden interior cubes gives the answer."
 date: 2025-05-27
 category: quantitative interview
 ---

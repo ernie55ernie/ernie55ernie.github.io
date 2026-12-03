@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Color Consensus: Expected Steps to Uniformity"
+description: "A box holds n balls of n different colors. Repeatedly repaint a random ball to match another until all match: how many steps does that take on average?"
 date: 2025-05-21
 category: quantitative interview
 ---

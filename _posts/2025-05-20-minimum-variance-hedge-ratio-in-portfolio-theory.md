@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Minimum-Variance Hedge Ratio in Portfolio Theory"
+description: "Deriving the minimum-variance hedge ratio: how many shares of stock B to short against one share of stock A, given their volatilities and correlation."
 date: 2025-05-20
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Proof That the Standard Normal PDF Integrates to 1"
+description: "Proving that the standard normal density integrates to 1 by squaring the integral and switching to polar coordinates."
 date: 2025-05-24
 category: quantitative interview
 ---

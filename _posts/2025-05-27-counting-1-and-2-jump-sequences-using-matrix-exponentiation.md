@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Counting 1″ and 2″ Jump Sequences Using Matrix Exponentiation"
+description: "How many ways can a flea cover 100 inches in jumps of 1 or 2 inches? The counts follow the Fibonacci numbers, computed with matrix exponentiation."
 date: 2025-05-27
 category: quantitative interview
 ---

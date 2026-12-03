@@ -35,8 +35,27 @@ plugins:
   - jekyll-paginate
 
 paginate: 15
+# Page links end in a slash, as GitHub Pages serves them, so following one doesn't redirect.
+paginate_path: "/page:num/"
 
-excerpt_separator: ""
+# jekyll-seo-tag describes each post by its excerpt. No post contains this marker, so a post's
+# excerpt is all of it, and its description is its first 100 words. Jekyll's default separator,
+# a blank line, can cut an excerpt inside a {% highlight %} block, which fails the build.
+# To choose a post's description, give it a description: line, or put the marker where its
+# excerpt should end.
+excerpt_separator: "<!-- more -->"
 
 include: [".well-known"]
+# Repository files that aren't part of the site. Jekyll 4 adds its own defaults (Gemfile,
+# Gemfile.lock, vendor/bundle/ and others) to this list, but Jekyll 3 replaces them with it,
+# so they're named here too.
+exclude: [README.md, check_repo.py, fix_links2.py, fix_symbols.py, Gemfile, Gemfile.lock, vendor/]
+
+# The pages in assets/ are visualizations and notebooks that belong to posts, so the sitemap
+# lists the posts instead.
+defaults:
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
 

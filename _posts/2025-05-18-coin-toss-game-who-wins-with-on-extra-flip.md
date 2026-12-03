@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Coin Toss Game: Who Wins with One Extra Flip?"
+description: "Gambler A flips n + 1 fair coins and gambler B flips n. What is the probability that A gets strictly more heads than B? A symmetry argument solves it."
 date: 2025-05-18
 category: quantitative interview
 ---

@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Can Mulder Escape the Alien? A Circular Pursuit Problem"
+description: "A circular pursuit problem: Mulder is inside a round field, and an alien four times faster guards its edge. Can Mulder reach the fence before the alien does?"
 date: 2025-05-28
 category: quantitative interview
 ---

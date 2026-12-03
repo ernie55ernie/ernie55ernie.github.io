@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Alice and Bob Multiplicative Game: Can Alice Always Win?"
+description: "Alice and Bob take turns picking from 1/16, 1/8, 1/4, 1, 2, 4, 8 and 16, and three numbers with product 1 win. Can Alice, who moves first, always win?"
 date: 2025-05-29
 category: quantitative interview
 ---

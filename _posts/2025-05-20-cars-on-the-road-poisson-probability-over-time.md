@@ -1,6 +1,7 @@
 ---
 layout: post
 title: "Cars on the Road: Poisson Probability Over Time"
+description: "If the chance of seeing at least one car on a highway in 20 minutes is 609/625, what is it for 5 minutes? A Poisson process solution."
 date: 2025-05-20
 category: quantitative interview
 ---
