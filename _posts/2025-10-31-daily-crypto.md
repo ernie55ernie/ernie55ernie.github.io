@@ -11,10 +11,6 @@ category: crypto
 
 Bitcoin trades at \$109,287 (—0.39% in 24h), testing support above \$106,000 after a mid-week recovery from lows near \$106,411 on October 30. Global market cap sits at \$3.69–3.76 trillion, down approximately 0.85–1.5% in 24 hours following brief liquidation waves. Total market cap is down ~6.7% for October—marking the first "red Uptober" in seven years.[^1][^2][^3][^4]
 
-![24-Hour Cryptocurrency Price Performance (October 31, 2025)](https://ppl-ai-code-interpreter-files.s3.amazonaws.com/web/direct-files/f06caf2fd1b5fe6383336358aa3aa2e8/ff8831a0-c07b-4281-b22c-00975487941c/603af203.png)
-
-24-Hour Cryptocurrency Price Performance (October 31, 2025)
-
 **Top Movers**
 
 Ethereum at \$3,854–\$3,862 (—0.8% to —1.47% in 24h) remains under pressure below \$4,000; technical indicators suggest further downside risk to \$3,750–\$3,840 if key support breaks. Among top 10 alts by market cap, SOL (—3.56%), XRP (—3.30%), and ADA (—3.71%) underperformed; FLM (+27%), SOLV (+12%), and SYN (+7%) bucked the trend.[^2][^5]
