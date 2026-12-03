@@ -10,9 +10,10 @@ SITE_URL = "https://ernie55ernie.github.io"
 
 
 def math_page(body, head=""):
-    """A page that runs KaTeX auto-render, as the site's layout does."""
+    """A page that loads KaTeX's stylesheet and auto-render, as the site's layout does for math."""
     return (
         f"<html><head>\n{head}"
+        '<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/katex.min.css">\n'
         '<script defer src="https://cdn.jsdelivr.net/npm/katex@0.17.0/dist/contrib/auto-render.min.js"'
         " onload=\"renderMathInElement(document.body, {ignoredClasses: ['katex']});\"></script>\n"
         f"</head><body>\n{body}\n</body></html>\n"
@@ -204,3 +205,26 @@ class GeneratedMathTests(GeneratedSiteTestCase):
             line = page[: page.index(anchor)].count("\n") + 1
             with self.subTest(problem=problem):
                 self.assertIn(f"posts/demo/index.html:{line}:", output)
+
+    def test_reports_math_whose_page_does_not_load_katex(self):
+        # The site's layout loads KaTeX's stylesheet and auto-render only where a page's math needs
+        # them, so a page built with it, which links the site's stylesheet, is reported if its math
+        # lacks either.
+        def site_page(body):
+            return f'<html><head>\n<link rel="stylesheet" href="/css/main.css">\n</head><body>\n{body}\n</body></html>\n'
+
+        self.write("css/main.css", "")
+        self.write("built/index.html", site_page("<p>" + katex("x^2") + "</p>"))
+        self.write("text/index.html", site_page(r"<p>\( y^2 \)</p>"))
+        self.write("none/index.html", site_page("<p>No math here, and $5 isn't any.</p>"))
+        # Pages without the site's layout, such as notebook exports, typeset their own math.
+        self.write("assets/notebook.html", r"<html><body><p>MathJax typesets \( z \) here.</p></body></html>")
+
+        result = self.run_checker()
+
+        output = result.stdout + result.stderr
+        self.assertEqual(result.returncode, 1, output)
+        reports = {line.partition(" ")[0]: line for line in output.splitlines() if ".html:" in line}
+        self.assertEqual(sorted(reports), ["built/index.html:4:", "text/index.html:4:"], output)
+        self.assertIn("doesn't load KaTeX's stylesheet", reports["built/index.html:4:"])
+        self.assertIn("doesn't load KaTeX's auto-render", reports["text/index.html:4:"])

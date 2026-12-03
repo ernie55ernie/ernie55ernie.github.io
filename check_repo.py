@@ -63,6 +63,10 @@ TEX_COMMENT = re.compile(UNESCAPED + "%")
 TEX_LINE_END_BACKSLASH = re.compile(UNESCAPED + r"\\(?=\r?\n)")
 TEX_DOLLAR = re.compile(UNESCAPED + r"\$")
 KATEX_ERROR_COLOR = "#cc0000"
+# The site's layout links its stylesheet, and loads KaTeX's stylesheet and auto-render only on the
+# pages whose math needs them (see _includes/head.html).
+SITE_STYLESHEET = "/css/main.css"
+KATEX_STYLESHEET = "katex.min.css"
 
 
 class Page(HTMLParser):
@@ -72,6 +76,7 @@ class Page(HTMLParser):
         self.http_loads = []  # (line, tag, attribute, URL) of what the page loads over http://
         self.anchors = set()
         self.base = None
+        self.stylesheets = []  # the addresses of the stylesheets the page links
 
     def handle_starttag(self, tag, attrs):
         values = dict(attrs)
@@ -82,6 +87,8 @@ class Page(HTMLParser):
             self.anchors.add(values["id"])
         if tag == "a" and values.get("name"):
             self.anchors.add(values["name"])
+        if tag == "link" and "stylesheet" in (values.get("rel") or "").lower().split() and values.get("href"):
+            self.stylesheets.append(values["href"].strip())
         for attribute in REFERENCES.get(tag, ()):
             value = values.get(attribute)
             if value and value.strip():
@@ -148,8 +155,9 @@ class PageMath(HTMLParser):
 
     def __init__(self, auto_render):
         super().__init__()
-        self.auto_render = auto_render  # whether the page runs auto-render, so its text is checked too
-        self.formulas = 0
+        self.auto_render = auto_render  # whether auto-render typesets the page's text, or should
+        self.built = []  # (line, TeX) of the formulas KaTeX typeset when the site was built
+        self.as_text = []  # (line, formula) of the math left as text for auto-render
         self.issues = []
         self.open = []  # (tag, classes) of the open elements, innermost last
         self.formula = None  # the KaTeX output being read
@@ -233,7 +241,7 @@ class PageMath(HTMLParser):
     def end_formula(self):
         formula, self.formula, self.in_tex = self.formula, None, False
         tex = "".join(formula["tex"])
-        self.formulas += 1
+        self.built.append((formula["line"], tex))
         for error in formula["errors"]:
             self.issues.append((formula["line"], f"KaTeX can't render {excerpt(tex)}: {excerpt(error, 100)}"))
         self.check_tex(formula["line"], tex)
@@ -271,7 +279,7 @@ class PageMath(HTMLParser):
         for delimiter, offset, piece in split_math(text):
             where = line + text.count("\n", 0, offset)
             if delimiter is not None:
-                self.formulas += 1
+                self.as_text.append((where, delimiter + piece + MATH_DELIMITERS[delimiter]))
                 if len(TEX_DOLLAR.findall(piece)) % 2:
                     self.issues.append((where, f"{excerpt(delimiter + piece)} holds a lone $, so it isn't one "
                                                "formula; look for a stray $$, as in \\$$18.7$"))
@@ -358,13 +366,28 @@ def check_site(root, origin):
             page.feed(html)
             page.close()
             pages[path] = page
-            # Pages that don't load auto-render, such as notebook exports, typeset their own math,
-            # so only the KaTeX output built into them is checked, not their text.
-            page_math = PageMath(auto_render="renderMathInElement" in html)
+            # The site's layout loads KaTeX only where a page's math needs it, so the text of every page
+            # built with it is checked, as is the text of any other page that runs auto-render. Other
+            # pages, such as notebook exports, typeset their own math, so only the KaTeX output built
+            # into them is checked, not their text.
+            runs_auto_render = "renderMathInElement" in html
+            page_math = PageMath(auto_render=runs_auto_render or SITE_STYLESHEET in page.stylesheets)
             page_math.feed(html)
             page_math.close()
-            formulas += page_math.formulas
+            formulas += len(page_math.built) + len(page_math.as_text)
             math_issues += [f"{path}:{line}: {problem}" for line, problem in page_math.issues]
+            if page_math.built and not any(
+                posixpath.basename(urlsplit(href).path) == KATEX_STYLESHEET for href in page.stylesheets
+            ):
+                line, tex = page_math.built[0]
+                math_issues.append(f"{path}:{line}: {excerpt(tex)} was typeset when the site was built, but the "
+                                   "page doesn't load KaTeX's stylesheet, so its formulas show unstyled; "
+                                   "see _includes/head.html")
+            if page_math.as_text and not runs_auto_render:
+                line, formula = page_math.as_text[0]
+                math_issues.append(f"{path}:{line}: {excerpt(formula)} is math left as text, but the page "
+                                   "doesn't load KaTeX's auto-render, so it shows as raw TeX; "
+                                   "see _includes/head.html")
 
     if not pages:
         print(f"{root}: no generated HTML files found", file=sys.stderr)
