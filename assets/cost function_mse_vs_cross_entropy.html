@@ -11817,7 +11817,7 @@ div#notebook {
 </div>
 <div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
-<h1 id="The-cross-entropy-cost-function">The cross-entropy cost function<a class="anchor-link" href="#The-cross-entropy-cost-function">&#182;</a></h1><p>Ideally, we hope and expect that our neural networks will learn fast from their errors. Is this happens in pratice? To answer this question, let's look at a toy example. The example involves a neuron with just one input:</p>
+<h1 id="The-cross-entropy-cost-function">The cross-entropy cost function<a class="anchor-link" href="#The-cross-entropy-cost-function">&#182;</a></h1><p>Ideally, we hope and expect that our neural networks will learn fast from their errors. Is this happens in pratice? To answer this question, let's look at a toy example. The example involves a neuron with just one input.</p>
 <p>We'll train this neuron to do something ridiculously easy: take the input 1 to the output 0. Of course, this is such a trivial task that we could easily figure out an appropriate weight and bias by hand, without using a learning algorithm. However, it turns out to be illuminating to use gradient descent to attempt to learn a weight and bias.</p>
 
 </div>
@@ -12604,7 +12604,7 @@ jGlhScEYY0wLSwrGGGNa/H8eUbPOoIA1VAAAAABJRU5ErkJggg==
 <div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <p>We can see from this graph that when the neuron's output is close to 1, the curve gets very flat, and so $\sigma'(z)$ gets very small. Equation (3) and (4) then tell us that $\partial C/\partial w$ and $\partial C/\partial b$ get very small. This is the origin of the learning slowdown occurs for essentially the same reason in more general neural networks, not just the toy example we've been playing with.</p>
-<h1 id="Introducing-the-cross-entropy-cost-function">Introducing the cross-entropy cost function<a class="anchor-link" href="#Introducing-the-cross-entropy-cost-function">&#182;</a></h1><p>How can we address the learning slowdown? It turns out that we can solve the problem by replacing the quadratic cost with a different cost function, known as the cross-entropy. To understand the cross-entropy, let's move a little away from our super-simple toy model. We'll suppose instead that we're trying to traing a neuron with several input variables, $x_1$, $x_2$,..., corresponding weights $w_1$, $w_2$,..., and a bias, $b$:</p>
+<h1 id="Introducing-the-cross-entropy-cost-function">Introducing the cross-entropy cost function<a class="anchor-link" href="#Introducing-the-cross-entropy-cost-function">&#182;</a></h1><p>How can we address the learning slowdown? It turns out that we can solve the problem by replacing the quadratic cost with a different cost function, known as the cross-entropy. To understand the cross-entropy, let's move a little away from our super-simple toy model. We'll suppose instead that we're trying to traing a neuron with several input variables, $x_1$, $x_2$,..., corresponding weights $w_1$, $w_2$,..., and a bias, $b$.</p>
 <p>The output from the neuron is, of course, $a=\sigma(z)$, where $z=\sum_j{w_j x_j+b}$ is the weighted sum of the inputs. We define the cross-entropy cost function for this neuron by</p>
 <p>$\begin{eqnarray}
     C=-\frac{1}{n}\sum_x{[y\ln a+(1-y)\ln (1-a)]},
