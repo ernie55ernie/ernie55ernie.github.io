@@ -13117,10 +13117,8 @@ div#notebook {
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h1 id="Image-Captioning-with-Mxnet">Image Captioning with Mxnet<a class="anchor-link" href="#Image-Captioning-with-Mxnet">&#182;</a></h1><p>This code is modified from <a href="https://github.com/gurumurthys/mxnet-image_caption.git">mxnet-image-caption</a>.</p>
-<p>What do you see in the below picture?</p>
-<p><img src="https://www.dropbox.com/s/41kfb3ezigssa9q/testimage.jpg?dl=1" alt="Surfer"></p>
+<p>Imagine a photo of a surfer riding a large wave. How would you describe it?</p>
 <p>Well, some of you might say "<strong>A man is surfing on a wave</strong>", some might say "<strong>Surfer in the ocean riding a large wave</strong>", and yet some others might say "<strong>A man is riding a wave in the ocean</strong>". All of these answers are saying the same thing with different words and different word orders. Such a task that prodices a caption given an images is called image captioning. There are several existing online services providing this API, such as <a href="https://www.captionbot.ai/">CaptionBot</a> powered by <a href="https://azure.microsoft.com/en-us/services/cognitive-services/">Microsoft Cognitive Service</a>.</p>
-<p><img src="https://www.dropbox.com/s/5zdfk3enj08bwaz/image2caption.png?dl=1" alt="Image2Captioning"></p>
 <p>This code implements the paper, <a href="https://arxiv.org/abs/1411.4555"><strong>Show and Tell: A Neural Image Caption Generator</strong></a> and the model is trained on <a href="http://cocodataset.org/#captions-2015">MSCOCO</a> dataset. Here, we only use the dataset of a set of images each with 1 caption and their feature vectors ($1\times2048$).</p>
 <h2 id="System-Versioning">System Versioning<a class="anchor-link" href="#System-Versioning">&#182;</a></h2><ul>
 <li>OS: Ubuntu 16.04.6 LTS</li>
