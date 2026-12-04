@@ -139,7 +139,7 @@
     <div class="grid">
       <div class="card">
         <h2>Geometric Visualization</h2>
-        <svg viewBox="0 0 640 520" aria-label="Square diagram showing meeting region">
+        <svg viewBox="0 0 640 540" aria-label="Square diagram showing meeting region">
           <!-- background square -->
           <rect x="90" y="40" width="440" height="440" rx="8" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
 
@@ -148,12 +148,12 @@
           <polygon points="530,480 126.67,480 530,76.67" fill="#f97316" opacity="0.22"/>
 
           <!-- meet band -->
-          <polygon points="90,76.67 90,40 126.67,40 530,443.33 530,480 493.33,480" fill="#22c55e" opacity="0.38"/>
+          <polygon points="90,443.33 90,480 126.67,480 530,76.67 530,40 493.33,40" fill="#22c55e" opacity="0.38"/>
 
           <!-- diagonal and boundaries -->
-          <line x1="90" y1="40" x2="530" y2="480" stroke="#e5e7eb" stroke-width="2"/>
-          <line x1="126.67" y1="40" x2="530" y2="443.33" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 8"/>
-          <line x1="90" y1="76.67" x2="493.33" y2="480" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 8"/>
+          <line x1="90" y1="480" x2="530" y2="40" stroke="#e5e7eb" stroke-width="2"/>
+          <line x1="126.67" y1="480" x2="530" y2="76.67" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 8"/>
+          <line x1="90" y1="443.33" x2="493.33" y2="40" stroke="#38bdf8" stroke-width="3" stroke-dasharray="8 8"/>
 
           <!-- axes -->
           <line x1="90" y1="480" x2="560" y2="480" stroke="#e5e7eb" stroke-width="2"/>
@@ -183,15 +183,15 @@
 
           <!-- labels -->
           <text x="310" y="24" text-anchor="middle" fill="#94a3b8" font-size="15">Banker B arrival time</text>
-          <text x="560" y="474" fill="#94a3b8" font-size="15">Banker A arrival time</text>
-          <text x="190" y="165" fill="#bbf7d0" font-size="18" font-weight="700">MEET REGION</text>
-          <text x="178" y="195" fill="#d1fae5" font-size="13">|A − B| ≤ 5</text>
-          <text x="165" y="310" fill="#fed7aa" font-size="13">Too far apart</text>
-          <text x="430" y="325" fill="#fed7aa" font-size="13">Too far apart</text>
+          <text x="310" y="528" text-anchor="middle" fill="#94a3b8" font-size="15">Banker A arrival time</text>
+          <text x="306" y="256" transform="rotate(-45 306 256)" text-anchor="middle" fill="#bbf7d0" font-size="18" font-weight="700">MEET REGION</text>
+          <text x="322" y="272" transform="rotate(-45 322 272)" text-anchor="middle" fill="#d1fae5" font-size="13">|A − B| ≤ 5</text>
+          <text x="224" y="179" text-anchor="middle" fill="#fed7aa" font-size="13">Too far apart</text>
+          <text x="396" y="350" text-anchor="middle" fill="#fed7aa" font-size="13">Too far apart</text>
         </svg>
 
         <p class="caption">
-          The square represents all possible arrival pairs \((x,y)\), where each coordinate is between 0 and 60 minutes.
+          The square represents all possible arrival pairs (x, y), where each coordinate is between 0 and 60 minutes.
           They meet exactly when the difference in arrival times is at most 5 minutes.
         </p>
       </div>
@@ -229,7 +229,7 @@
       <div class="math">|x - y| > 5</div>
 
       <p>
-        That creates two triangles, each with side length \(60 - 5 = 55\).
+        That creates two triangles, each with side length 60 - 5 = 55.
       </p>
       <div class="math">
         A_fail = 2 × (1/2 × 55 × 55) = 55² = 3025
